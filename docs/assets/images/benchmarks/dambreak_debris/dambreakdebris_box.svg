@@ -642,7 +642,7 @@
 <line x1="730.0" y1="106.0" x2="752.0" y2="106.0" stroke="#9b7bea" stroke-width="4" opacity="1.0"/>
 <text x="764.0" y="111.2" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">Box faces</text>
 <line x1="730.0" y1="142.0" x2="752.0" y2="142.0" stroke="#8a94a3" stroke-width="1" opacity="1.0"/>
-<text x="764.0" y="147.0" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">Chrono mesh (box1_fine.vtk), Top face</text>
+<text x="764.0" y="147.0" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">Chrono mesh (box1_mid.vtk), Top face</text>
 <circle cx="740.0" cy="178.0" r="6.0" fill="#e8574a" stroke="#8a94a3" stroke-width="1.5" opacity="1.0"/>
 <text x="764.0" y="183.0" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">Rotation axis</text>
 <text x="730.0" y="230.0" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal"></text>
