@@ -2734,7 +2734,7 @@
   <a href="#channel-flow-and-wall-behaviour" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Channel flow and wall behavior
+        Channel flow and wall behaviour
       
     </span>
   </a>
@@ -4204,7 +4204,7 @@
   <a href="#channel-flow-and-wall-behaviour" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Channel flow and wall behavior
+        Channel flow and wall behaviour
       
     </span>
   </a>
@@ -4822,53 +4822,116 @@ f(q_k)=32q_k^3-48q_k^2+18q_k.
 <h2 id="comparing-configurations-in-package-cases">Comparing configurations in package cases<a class="headerlink" href="#comparing-configurations-in-package-cases" title="Link to this heading">&para;</a></h2>
 <h3 id="sloshing-with-moving-walls">Sloshing with moving walls<a class="headerlink" href="#sloshing-with-moving-walls" title="Link to this heading">&para;</a></h3>
 <p><code>examples/mdbc/03_Sloshing/CaseSloshingLR_NSNP_Def.xml</code> demonstrates a moving container with geometry-generated normals, <code>SlipMode=NS</code> and <code>NoPenetration=Y</code>. The particle spacing is 0.004 m and <span class="arithmatex">\(h/d_p=2\)</span>. The named drawing list exports the half-spacing surface, while four boundary layers support the selected smoothing length. The wall motion remains defined by the complete case and its <code>SloshingMotionData.dat</code> input. The normal-generation excerpt does not replace that motion definition.</p>
-<h3 id="channel-flow-and-wall-behaviour">Channel flow and wall behavior<a class="headerlink" href="#channel-flow-and-wall-behaviour" title="Link to this heading">&para;</a></h3>
-<p>The Poiseuille examples provide planar normals and contrasting wall treatments. Read the parameter value inside each file: a filename suffix is not a reliable substitute for <code>SlipMode</code>.</p>
+<h3 id="channel-flow-and-wall-behaviour">Channel flow and wall behaviour<a class="headerlink" href="#channel-flow-and-wall-behaviour" title="Link to this heading">&para;</a></h3>
+<p>The final examples in <code>examples/mdbc/02_Poiseuille/</code> comprise nine forced Poiseuille configurations and two unforced RunDown configurations. HR denotes high resolution (<code>Dp=0.01 m</code>) and LR denotes low resolution (<code>Dp=0.04 m</code>). The boundary formulation for the shared DBC and M22 XML files is selected through the BAT execution options; read the XML together with those options.</p>
 <table>
 <thead>
 <tr>
-<th>Package path under <code>examples/mdbc/02_Poiseuille/</code></th>
-<th>Actual <code>SlipMode</code></th>
-<th><code>NoPenetration</code></th>
-<th>Laminar viscosity</th>
+<th>Example</th>
+<th>XML file</th>
+<th>Boundary</th>
+<th><code>SlipMode</code></th>
+<th>Resolution</th>
+<th><code>Dp</code> (m)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>CasePoiseuille_LR_Def.xml</code></td>
+<td>Poiseuille</td>
+<td><code>CasePoiseuilleHR_Def.xml</code></td>
+<td>DBC</td>
+<td>Not applicable</td>
+<td>HR</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td>Poiseuille</td>
+<td><code>CasePoiseuilleLR_Def.xml</code></td>
+<td>DBC</td>
+<td>Not applicable</td>
+<td>LR</td>
+<td>0.04</td>
+</tr>
+<tr>
+<td>Poiseuille</td>
+<td><code>CasePoiseuilleHR_Def.xml</code></td>
+<td>mDBC</td>
 <td><code>M22</code></td>
-<td><code>N</code></td>
-<td>0.1 m²/s</td>
+<td>HR</td>
+<td>0.01</td>
 </tr>
 <tr>
-<td><code>CasePoiseuille_NS_LR_Def.xml</code></td>
+<td>Poiseuille</td>
+<td><code>CasePoiseuilleLR_Def.xml</code></td>
+<td>mDBC</td>
+<td><code>M22</code></td>
+<td>LR</td>
+<td>0.04</td>
+</tr>
+<tr>
+<td>Poiseuille</td>
+<td><code>CasePoiseuille_V0_HR_Def.xml</code></td>
+<td>mDBC</td>
 <td><code>V0</code></td>
-<td><code>N</code></td>
-<td>0.1 m²/s</td>
+<td>HR</td>
+<td>0.01</td>
 </tr>
 <tr>
-<td><code>CasePoiseuille_FS_LR_Def.xml</code></td>
-<td><code>FS</code></td>
-<td><code>N</code></td>
-<td>0.1 m²/s</td>
+<td>Poiseuille</td>
+<td><code>CasePoiseuille_V0_LR_Def.xml</code></td>
+<td>mDBC</td>
+<td><code>V0</code></td>
+<td>LR</td>
+<td>0.04</td>
 </tr>
 <tr>
-<td><code>CaseRunDown_NS_Def.xml</code></td>
+<td>Poiseuille</td>
+<td><code>CasePoiseuille_NS_HR_Def.xml</code></td>
+<td>mDBC</td>
 <td><code>NS</code></td>
-<td><code>N</code></td>
-<td>0.1 m²/s</td>
+<td>HR</td>
+<td>0.01</td>
 </tr>
 <tr>
-<td><code>CaseRunDown_FS_Def.xml</code></td>
+<td>Poiseuille</td>
+<td><code>CasePoiseuille_NS_LR_Def.xml</code></td>
+<td>mDBC</td>
+<td><code>NS</code></td>
+<td>LR</td>
+<td>0.04</td>
+</tr>
+<tr>
+<td>Poiseuille</td>
+<td><code>CasePoiseuille_FS_LR_Def.xml</code></td>
+<td>mDBC</td>
 <td><code>FS</code></td>
-<td><code>N</code></td>
-<td>0.1 m²/s</td>
+<td>LR</td>
+<td>0.04</td>
+</tr>
+<tr>
+<td>RunDown</td>
+<td><code>CaseRunDown_NS_Def.xml</code></td>
+<td>mDBC</td>
+<td><code>NS</code></td>
+<td>LR</td>
+<td>0.04</td>
+</tr>
+<tr>
+<td>RunDown</td>
+<td><code>CaseRunDown_FS_Def.xml</code></td>
+<td>mDBC</td>
+<td><code>FS</code></td>
+<td>LR</td>
+<td>0.04</td>
 </tr>
 </tbody>
 </table>
-<p>The last two files concern run-down and are not interchangeable initial conditions for the steady channel comparison. The following selection retains the actual settings in <code>CasePoiseuille_NS_LR_Def.xml</code>, including its <code>V0</code> value and laminar viscosity.</p>
-<p><strong>XML excerpt 12 — poiseuille-settings.</strong> XML location: <code>case/execution/parameters</code>. Source: <code>examples/mdbc/02_Poiseuille/CasePoiseuille_NS_LR_Def.xml</code>. This is a fragment, not a complete case.</p>
-<!-- source: examples/mdbc/02_Poiseuille/CasePoiseuille_NS_LR_Def.xml; section: case/execution/parameters/parameter; lines: 71, 72, 76, 77, 78, 80, 81; kind: combined -->
+<p>There is no FS HR configuration. <code>NS</code> and <code>V0</code> are distinct formulations and are not interchangeable. All listed mDBC Poiseuille and RunDown configurations use <code>NoPenetration=N</code>.</p>
+<h4 id="poiseuille">Poiseuille<a class="headerlink" href="#poiseuille" title="Link to this heading">&para;</a></h4>
+<p>A constant body acceleration of 0.8 m/s² acts in the positive X direction. The laminar kinematic viscosity is 0.1 m²/s; turbulence and shifting are disabled. The intended duration is 5 s, with an output interval of 0.01 s. DBC, V0 and M22 share the same velocity condition, and substantial differences between their results are not expected; this does not imply identical formulations or constitute quantitative validation.</p>
+<p>The HR cases intentionally use <code>pointmin z="-1.005"</code> to position particles consistently with the intended wall location, with a half-particle-spacing offset. The LR cases do not require this additional offset. The FS LR case retains <code>speedsystem=4.0</code>, whereas the other configurations use <code>1.0</code>.</p>
+<p>The following selection illustrates the V0 configuration in <code>CasePoiseuille_V0_LR_Def.xml</code>, including its <code>V0</code> value and laminar viscosity.</p>
+<p><strong>XML excerpt 12 — poiseuille-settings.</strong> XML location: <code>case/execution/parameters</code>. Source: <code>examples/mdbc/02_Poiseuille/CasePoiseuille_V0_LR_Def.xml</code>. This is a fragment, not a complete case.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;SlipMode&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;V0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Slip mode for mDBC: NS:No-slip, FS:Free slip, V0:TanVel=0, M22:mDBC 2022 (default=NS)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;NoPenetration&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;N&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Activate No-Penetration option for mDBC: Y/N (default=N)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;ViscoTreatment&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;LAM&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Viscosity formulation: LAM:Laminar, ART:Artificial (default=LAM)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4877,6 +4940,9 @@ f(q_k)=32q_k^3-48q_k^2+18q_k.
 </span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DensityDT&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;FO&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Density Diffusion Term: NO:None, FO:Fourtakas (default=NO)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DensityDTvalue&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;DDT value (default=0.1)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span></code></pre></div>
+<h4 id="rundown">RunDown<a class="headerlink" href="#rundown" title="Link to this heading">&para;</a></h4>
+<p>Both RunDown cases start with a uniform fluid velocity of 1 m/s in the positive X direction and zero external body acceleration. The flow subsequently evolves under the selected <code>NS</code> or <code>FS</code> boundary condition.</p>
+<p>All eleven configurations have passed short simulations covering five PART outputs, including GenCase, DualSPHysics and post-processing. Full-duration simulations and quantitative physical validation remain pending.</p>
 <h2 id="mixed-boundary-conditions-by-boundary-identifier">Mixed boundary conditions by boundary identifier<a class="headerlink" href="#mixed-boundary-conditions-by-boundary-identifier" title="Link to this heading">&para;</a></h2>
 <p>If desired, multiple different boundary conditions can be used in combination in a single simulation. To do so, select <code>Boundary=MIX</code> in <code>execution/parameters</code> (XML excerpt 13), then specify the per-boundary conditions in <code>execution/special/mixboundary</code> (XML excerpt 14). The global <code>SlipMode</code> and <code>NoPenetration</code> parameters are not the selectors for mixed boundaries; <code>boundtype</code> and <code>nopenetration</code> on each mixed-boundary entry determine the treatment.</p>
 <table>
@@ -5107,7 +5173,7 @@ F_i=\frac{\sum_j F_j(m_j/\rho_j)W_{ij}}{\sum_j(m_j/\rho_j)W_{ij}}.
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 20:00:00 UTC">December 9, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 10:59:48 UTC">December 10, 2026</span>
   </span>
 
     

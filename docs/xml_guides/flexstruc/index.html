@@ -2882,6 +2882,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#tracking-material-particle-displacements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tracking material-particle displacements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#hydrostatic-water-column-on-a-horizontal-beam" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4330,6 +4341,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#tracking-material-particle-displacements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tracking material-particle displacements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#hydrostatic-water-column-on-a-horizontal-beam" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4487,7 +4509,7 @@
 <p>The formulation is described by <a href="#references">O’Connor and Rogers (2021)</a>. Three parts of the documented method are particularly relevant to configuration:</p>
 <ul>
 <li>A material reference frame describes the solid relative to its initial configuration. Structural neighbor pairs and reference gradients use that configuration; the formulation addresses the tensile-instability problems associated with conventional solid SPH treatments.</li>
-<li>Kernel correction restores linear consistency in the reference configuration, including near geometric boundaries where particle neighbourhoods are truncated.</li>
+<li>Kernel correction restores linear consistency in the reference configuration, including near geometric boundaries where particle neighborhoods are truncated.</li>
 <li>Hourglass suppression controls zero-energy modes associated with rank deficiency in the collocated particle discretization. Its coefficient can change the effective stiffness and is therefore a numerical modeling choice.</li>
 </ul>
 <p>These are the roles of the formulation's components, not guarantees of stability or accuracy for every geometry and material. The structural model must still be resolved adequately and checked for the intended deformation and loading.</p>
@@ -4647,27 +4669,34 @@
 <tr>
 <td><a href="#staggered-time-stepping"><code>dtstaggered</code></a></td>
 <td>Enables staggered fluid–structure time stepping.</td>
-<td>Optional; N/0=No, Y/1=Yes; default N (0)</td>
+<td>Optional; Y/N; default N</td>
 </tr>
 <tr>
 <td><a href="#riemann-stabilisation"><code>rsterm</code></a></td>
 <td>Enables Riemann stabilization to reduce structural stress oscillations.</td>
-<td>Optional; N/0=No, Y/1=Yes; default N (0)</td>
+<td>Optional; Y/N; default N</td>
 </tr>
 </tbody>
 </table>
-<p>Both <code>dtstaggered</code> and <code>rsterm</code> accept <code>Y</code>/<code>N</code>, <code>1</code>/<code>0</code> and <code>true</code>/<code>false</code>; letter forms are case-insensitive. Both default to disabled (<code>N</code> or <code>0</code>). The excerpts retain the notation used by their source files.</p>
+<p>Use <code>Y</code> to enable <code>dtstaggered</code> or <code>rsterm</code> and <code>N</code> to disable it. Both default to <code>N</code>.</p>
 <p>Structural mass follows the structural density and the reference particle volume. Do not replace <code>density</code> with the fluid's <code>rhop0</code> merely because both are densities. Similarly, <code>youngmod</code> is a continuum elastic modulus, rather than a spring stiffness in N/m or an FEA sectional rigidity. The documented material definition does not introduce a generic physical damping coefficient; hourglass suppression is not a substitute for a calibrated material damping law.</p>
 <h3 id="selecting-the-hourglass-factor">Selecting the hourglass factor<a class="headerlink" href="#selecting-the-hourglass-factor" title="Link to this heading">&para;</a></h3>
 <p>Non-zero <code>hgfactor</code> suppresses zero-energy deformation modes but can increase effective structural stiffness. The documented setup guidance is to start at zero and increase it only if hourglass instabilities appear. A value of 0.1 is reported as useful in the source examples, not a universal optimum or an innocuous default.</p>
 <p>The source cases intentionally differ: CSM3 uses 0, while the FSI2 and dam-break examples use 0.1. These values are retained below. Reducing a copied 0.1 to zero, or increasing a copied zero to 0.1, changes the numerical model even though the material density, modulus and Poisson's ratio remain the same. Review the deformation response when selecting the coefficient for a new configuration.</p>
 <h2 id="time-stepping-and-riemann-stabilisation">Time stepping and Riemann stabilization<a class="headerlink" href="#time-stepping-and-riemann-stabilisation" title="Link to this heading">&para;</a></h2>
 <h3 id="staggered-time-stepping">Staggered time stepping<a class="headerlink" href="#staggered-time-stepping" title="Link to this heading">&para;</a></h3>
-<p>The staggered time-stepping strategy accounts for the different time scales of the fluid and structural phases, following <a href="#references">Sun et al. (2021)</a>. When enabled (<code>dtstaggered = 1</code>), the fluid and structural timesteps are determined independently according to their respective stability criteria.</p>
-<p>The default is <code>dtstaggered = 0</code>. When staggered time stepping is enabled, the structure advances through complete structural substeps and, when required, a residual substep to synchronise the structural solution with the fluid solution at the end of the fluid timestep.</p>
+<p>The staggered time-stepping strategy accounts for the different time scales of the fluid and structural phases, following <a href="#references">Sun et al. (2021)</a>. When enabled (<code>dtstaggered = Y</code>), the fluid and structural timesteps are determined independently according to their respective stability criteria.</p>
+<p>The default is <code>dtstaggered = N</code>. When staggered time stepping is enabled, the structure advances through complete structural substeps and, when required, a residual substep to synchronize the structural solution with the fluid solution at the end of the fluid timestep.</p>
 <p>Staggered time stepping can improve computational efficiency when the structural timestep is significantly smaller than the fluid timestep. The actual performance gain depends on the computational cost of the structural substeps, the integration scheme and the characteristics of the simulation.</p>
 <p>For the investigated configurations, a structural-to-fluid wave-speed ratio <span class="arithmatex">\(c_s/c_f &gt; 5\)</span> is an empirical recommendation for obtaining a computational benefit. It is not a universal threshold or a mathematical stability condition.</p>
 <p>With multiple flexible bodies, the current CPU and GPU implementations use a global maximum structural wave speed to determine a shared structural substep size. All flexible bodies advance through the same substep sequence, including any residual substep. This satisfies the most restrictive structural wave-speed criterion but can introduce redundant computation for softer bodies.</p>
+<p>The computational benefits of staggered time stepping are illustrated using the HorizontalBeam example with DBC and Riemann stabilization enabled. For the three particle spacings investigated, the speedup increases from 5.09 to 15.05 as the spatial resolution increases. The computational benefit depends on the physical properties and numerical configuration of each problem.</p>
+<p>At particle spacings of 5, 2.5 and 1.25 mm, the respective speedups are 5.09, 8.06 and 15.05.</p>
+<figure>
+<p><img alt="GPU runtime and staggered time-stepping speedup for the DBC HorizontalBeam example at three particle spacings." src="../../assets/images/xml_guide/flexstruc/horizontalbeam-staggered-speedup.png" style="max-width:100%;height:auto;" width="960" />
+  </p>
+<figcaption><strong>Figure 2:</strong> Normalized GPU runtime per second of simulated physical time and speedup obtained with staggered time stepping at particle spacings of 5, 2.5 and 1.25 mm, using an NVIDIA RTX 5090.</figcaption>
+</figure>
 <div class="admonition danger">
 <p class="admonition-title">Theory: Structural substeps</p>
 <p>The number of complete structural substeps and the residual duration are</p>
@@ -4676,12 +4705,19 @@ k=\left\lfloor\frac{\Delta t_f}{\Delta t_s}\right\rfloor,
 \qquad
 \Delta t_r=\Delta t_f-k\Delta t_s.
 \]</div>
-<p>Here <span class="arithmatex">\(\Delta t_f\)</span> is the fluid timestep, <span class="arithmatex">\(\Delta t_s\)</span> is the structural timestep, <span class="arithmatex">\(k\)</span> is the number of complete structural substeps and <span class="arithmatex">\(\Delta t_r\)</span> is the residual structural timestep. If the complete substeps cover the fluid timestep exactly, no residual substep is needed. A residual substep is performed when required to synchronise the solutions at the end of the fluid timestep.</p>
+<p>Here <span class="arithmatex">\(\Delta t_f\)</span> is the fluid timestep, <span class="arithmatex">\(\Delta t_s\)</span> is the structural timestep, <span class="arithmatex">\(k\)</span> is the number of complete structural substeps and <span class="arithmatex">\(\Delta t_r\)</span> is the residual structural timestep. If the complete substeps cover the fluid timestep exactly, no residual substep is needed. A residual substep is performed when required to synchronize the solutions at the end of the fluid timestep.</p>
 </div>
 <p>The staggered path's availability depends on compilation; a GPU build with that path disabled rejects its activation. Merely seeing the element in a reader does not establish availability in every binary.</p>
 <h3 id="riemann-stabilisation">Riemann stabilization<a class="headerlink" href="#riemann-stabilisation" title="Link to this heading">&para;</a></h3>
-<p>The optional Riemann stabilization (RS) term (<code>rsterm = 1</code>) introduces numerical dissipation into the structural momentum equation to suppress spurious stress oscillations.</p>
-<p>This option is disabled by default (<code>rsterm = 0</code>). Numerical stabilization is not a physical material damping law.</p>
+<p>The optional Riemann stabilization (RS) term (<code>rsterm = Y</code>) introduces numerical dissipation into the structural momentum equation to suppress spurious stress oscillations.</p>
+<p>This option is disabled by default (<code>rsterm = N</code>). Numerical stabilization is not a physical material damping law.</p>
+<p>The HorizontalBeam example illustrates the effect of Riemann stabilization on structural stress fields. Activating this term reduces spatial stress oscillations for both synchronous and staggered time integration.</p>
+<figure>
+<p><img alt="DBC HorizontalBeam fluid pressure and structural normal stress fields with synchronous or staggered stepping and Riemann stabilization disabled or enabled." src="../../assets/images/xml_guide/flexstruc/horizontalbeam-riemann-stabilization.png" style="max-width:100%;height:auto;" width="960" />
+  </p>
+<figcaption><strong>Figure 3:</strong> Fluid pressure and structural normal stress fields in the HorizontalBeam example using DBC: (a) complete computational domain; (b) enlarged views of the structural stress field. The four combinations of staggered time stepping and Riemann stabilization are compared using identical color scales.</figcaption>
+</figure>
+<p>Riemann stabilization is particularly recommended when using mDBC with flexible structures, as it can reduce numerical stress oscillations and improve the stability of the fluid-structure coupling. Its influence on the structural response should be assessed for each application.</p>
 <h2 id="constitutive-models-and-dimensional-assumptions">Constitutive models and dimensional assumptions<a class="headerlink" href="#constitutive-models-and-dimensional-assumptions" title="Link to this heading">&para;</a></h2>
 <table>
 <thead>
@@ -4710,6 +4746,7 @@ k=\left\lfloor\frac{\Delta t_f}{\Delta t_s}\right\rfloor,
 </tbody>
 </table>
 <p>The current reader rejects model 3 in a two-dimensional simulation and models 1/2 in a three-dimensional simulation. A small geometric thickness used to generate a two-dimensional particle section is not, by itself, a request for a three-dimensional structural calculation.</p>
+<p>Use Poisson's ratios strictly below 0.5 for the current structural wave-speed formulation, whose denominator contains <code>1-2*poissratio</code>. The current parser does not enforce this strict upper limit for every constitutive model; plane stress still accepts 0.5.</p>
 <h3 id="plane-strain">Plane strain<a class="headerlink" href="#plane-strain" title="Link to this heading">&para;</a></h3>
 <p>Plane strain represents a body whose out-of-plane strain is zero. It is commonly used for structures that extend a considerable distance in the out-of-plane direction, where geometry and loading are approximately uniform along that direction and out-of-plane strain can be neglected.</p>
 <div class="admonition danger">
@@ -4723,7 +4760,7 @@ k=\left\lfloor\frac{\Delta t_f}{\Delta t_s}\right\rfloor,
 <figure>
 <p><img alt="A body extended in the out-of-plane direction and its plane-strain representation. The approximation suppresses out-of-plane strain." src="../../assets/images/xml_guide/flexstruc/plane-strain.png" style="max-width:100%;height:auto;" width="720" />
   </p>
-<figcaption><strong>Figure 2:</strong> A body extended in the out-of-plane direction and its plane-strain representation. The approximation suppresses out-of-plane strain.</figcaption>
+<figcaption><strong>Figure 4:</strong> A body extended in the out-of-plane direction and its plane-strain representation. The approximation suppresses out-of-plane strain.</figcaption>
 </figure>
 <h3 id="plane-stress">Plane stress<a class="headerlink" href="#plane-stress" title="Link to this heading">&para;</a></h3>
 <p>Plane stress represents a body that is thin in the out-of-plane direction, with predominantly in-plane loading and negligible out-of-plane stresses. Although out-of-plane stress is assumed to vanish, out-of-plane strain may be non-zero.</p>
@@ -4738,7 +4775,7 @@ k=\left\lfloor\frac{\Delta t_f}{\Delta t_s}\right\rfloor,
 <figure>
 <p><img alt="A thin plate and its plane-stress representation. The out-of-plane stress is taken as zero while the in-plane structural response is retained." src="../../assets/images/xml_guide/flexstruc/plane-stress.png" style="max-width:100%;height:auto;" width="720" />
   </p>
-<figcaption><strong>Figure 3:</strong> A thin plate and its plane-stress representation. The out-of-plane stress is taken as zero while the in-plane structural response is retained.</figcaption>
+<figcaption><strong>Figure 5:</strong> A thin plate and its plane-stress representation. The out-of-plane stress is taken as zero while the in-plane structural response is retained.</figcaption>
 </figure>
 <h3 id="three-dimensional-st-venantkirchhoff-model">Three-dimensional St. Venant–Kirchhoff model<a class="headerlink" href="#three-dimensional-st-venantkirchhoff-model" title="Link to this heading">&para;</a></h3>
 <p>Model 3 is the documented three-dimensional option. It extends the linear elastic constitutive relationship to geometrically nonlinear deformation through the material strain and stress measures introduced above. The model accommodates large displacements and rotations but is primarily suitable for relatively small material strains. It does not add plasticity, fracture or a general viscoelastic material law. The three-dimensional dam-break case retains the following structural properties and attachment markers:</p>
@@ -4806,11 +4843,11 @@ k=\left\lfloor\frac{\Delta t_f}{\Delta t_s}\right\rfloor,
 </span></code></pre></div>
 <p>The older presentation expresses these choices using numeric values. The names above are the current v6 syntax. Do not transfer old numeric enumerations to new XML without checking the corresponding option. <code>NoPenetration=Y</code> is retained in this example; it is not asserted as a universal requirement for every flexible FSI case.</p>
 <h2 id="dam-break-gate-and-flexible-barrier">Dam-break gate and flexible barrier<a class="headerlink" href="#dam-break-gate-and-flexible-barrier" title="Link to this heading">&para;</a></h2>
-<p>The two-dimensional DBC case uses <code>mkfluid=0</code> for the initial water column, <code>mkbound=0</code> for the tank and base clamp, <code>mkbound=1</code> for the release gate and <code>mkbound=2</code> for the flexible barrier. The structural body links the barrier to the base through <code>mkclamp=0</code>. Figure 4 shows the initial particles generated from the current DBC case; the corresponding mDBC variant retains these marker assignments.</p>
+<p>The two-dimensional DBC case uses <code>mkfluid=0</code> for the initial water column, <code>mkbound=0</code> for the tank and base clamp, <code>mkbound=1</code> for the release gate and <code>mkbound=2</code> for the flexible barrier. The structural body links the barrier to the base through <code>mkclamp=0</code>. Figure 6 shows the initial particles generated from the current DBC case; the corresponding mDBC variant retains these marker assignments.</p>
 <figure>
 <p><img alt="Initial particle configuration of the current two-dimensional dam-break case: water mkfluid 0, tank and base clamp mkbound 0, release gate mkbound 1 and flexible barrier mkbound 2." src="../../assets/images/xml_guide/flexstruc/dam-break-current-particles.png" style="max-width:100%;height:auto;" width="800" />
   </p>
-<figcaption><strong>Figure 4:</strong> Initial particle configuration of the two-dimensional dam-break case with a flexible barrier. The release gate is prescribed through its motion file, while the deformation of the flexible barrier is computed by the structural solver. Labels use the XML marker values: mkfluid 0 for water; mkbound 0 for the tank and base clamp; mkbound 1 for the gate; and mkbound 2 for the barrier, with mkclamp 0.</figcaption>
+<figcaption><strong>Figure 6:</strong> Initial particle configuration of the two-dimensional dam-break case with a flexible barrier. The release gate is prescribed through its motion file, while the deformation of the flexible barrier is computed by the structural solver. Labels use the XML marker values: mkfluid 0 for water; mkbound 0 for the tank and base clamp; mkbound 1 for the gate; and mkbound 2 for the barrier, with mkclamp 0.</figcaption>
 </figure>
 <p>The current case defines its physical extents through these original variables. The water column is 0.2 m long and 0.4 m high; the tank is 0.8 m long and 0.6 m high. The flexible barrier occupies x=0.596–0.606 m up to z=0.09 m. Particle-generation offsets and the embedded lower part are specified in the complete geometry:</p>
 <p><strong>XML excerpt 10 — dam-break-dimensions.</strong> XML location: <code>case/casedef/geometry</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak2D_FSI_DBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
@@ -4910,7 +4947,7 @@ k=\left\lfloor\frac{\Delta t_f}{\Delta t_s}\right\rfloor,
 <p>The structural model uses the plane-stress formulation, with density 1900 kg/m³, modulus <span class="arithmatex">\(4.0\times10^6\)</span> Pa, Poisson's ratio 0.49 and zero hourglass correction. The deep-strip variant instead uses density 1100 kg/m³ and modulus <span class="arithmatex">\(6.0\times10^6\)</span> Pa. Do not interchange these material settings or the two rotation time-series files. A prescribed moving clamp is not a free rotational joint computed from a hinge model.</p>
 <p>Both the Deep and Hanging cases enable staggered time stepping (<code>dtstaggered = Y</code>) and disable Riemann stabilization (<code>rsterm = N</code>). Hanging uses <code>DensityDT = FO</code>; Deep retains <code>DensityDT = NO</code>. Preserve the boundary layers covering the kernel support when changing the particle spacing or smoothing length.</p>
 <h3 id="flexible-strip-under-waves">Flexible strip under waves<a class="headerlink" href="#flexible-strip-under-waves" title="Link to this heading">&para;</a></h3>
-<p>The wave-loaded flexible strip has separate DBC and mDBC configurations. Both enable staggered time stepping and Riemann stabilization and run for 12 s. They retain the same structural density, elastic properties and regular-wave inputs, but use different boundary geometry and normal definitions. The following material block is from the mDBC variant.</p>
+<p>The wave-loaded flexible strip has separate DBC and mDBC configurations. Both use <code>dtstaggered=Y</code>, <code>rsterm=Y</code> and <code>TimeMax=12 s</code>. They retain the same structural density, elastic properties and regular-wave inputs, but use different boundary geometry and normal definitions. The following material block is from the mDBC variant.</p>
 <p><strong>XML excerpt 16 — wave-loaded-strip-material.</strong> XML location: <code>case/execution/special</code>. Source: <code>examples/flexstruc/04_FloatingStructure/CaseFlexFloating_mDBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
 <!-- source: examples/flexstruc/04_FloatingStructure/CaseFlexFloating_mDBC_Def.xml; section: case/execution/special/flexstrucs; lines: 160-170; kind: verbatim -->
 <div class="highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nt">&lt;flexstrucs&gt;</span>
@@ -4920,14 +4957,21 @@ k=\left\lfloor\frac{\Delta t_f}{\Delta t_s}\right\rfloor,
 </span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">        </span><span class="nt">&lt;poissratio</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.49&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Poisson ratio&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">        </span><span class="nt">&lt;constitmodel</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Constitutive model 1:Plane Strain (2D), 2:Plane Stress (2D), 3:St. Venant Kirchhoff (3D)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">        </span><span class="nt">&lt;hgfactor</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Hourglass correction factor: keep as low as possible (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">        </span><span class="nt">&lt;dtstaggered</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Enable staggered time stepping for fluid and structure in FSI (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">        </span><span class="nt">&lt;rsterm</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Enable Riemann stabilization term (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">        </span><span class="nt">&lt;dtstaggered</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;Y&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Enable staggered fluid-structure time stepping: Y/N (default=N)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">        </span><span class="nt">&lt;rsterm</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;Y&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Enable Riemann stabilisation to reduce stress noise: Y/N (default=N)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="w">    </span><span class="nt">&lt;/flexstrucbody&gt;</span>
 </span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="nt">&lt;/flexstrucs&gt;</span>
 </span></code></pre></div>
 <p>This case reproduces the interaction of regular waves with a flexible floating structure fixed at its upstream edge. Both variants use a wave height of 0.018 m, a period of 1.04 s and a water depth of 0.75 m. The mDBC variant combines an actual-surface geometry with explicit normals on the first wetted layer of the plate; preserve these case-specific normal assignments rather than extending them to deeper structural layers.</p>
+<h3 id="tracking-material-particle-displacements">Tracking material-particle displacements<a class="headerlink" href="#tracking-material-particle-displacements" title="Link to this heading">&para;</a></h3>
+<p>The four Windows CPU/GPU BAT files in <code>examples/flexstruc/04_FloatingStructure/</code> use PartVTK with <code>-onlyid</code> to export the positions of nine selected material particles to the <code>markers</code> directory. Marker displacements are obtained by subtracting each particle's initial position from its current position.</p>
+<p>For the DBC configuration, <code>wCaseFlexFloating_DBC_win64_CPU.bat</code> and <code>wCaseFlexFloating_DBC_win64_GPU.bat</code> use:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">set</span> <span class="nv">dirout2</span><span class="p">=</span><span class="nv">%dirout%</span>\markers
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="nv">%partvtk%</span> -dirdata <span class="nv">%diroutdata%</span> -savecsv <span class="nv">%dirout2%</span>/Markers_P1_P9.csv -onlyid:22166,22606,23046,23486,23926,24366,24806,25246,25686 -vars:-all,+idp
+</span></code></pre></div>
+<p>The mDBC CPU/GPU launchers instead select IDs <code>22172,22612,23052,23492,23932,24372,24812,25252,25692</code>. These IDs are specific to the generated particle distribution and differ between DBC and mDBC. Identify the corresponding material particles again if the geometry or resolution changes; marker labels do not imply identical particle IDs across configurations.</p>
 <h3 id="hydrostatic-water-column-on-a-horizontal-beam">Hydrostatic water column on a horizontal beam<a class="headerlink" href="#hydrostatic-water-column-on-a-horizontal-beam" title="Link to this heading">&para;</a></h3>
-<p><code>examples/flexstruc/05_HorizontalBeam/CaseHorizontalBeam_Def.xml</code> represents a 2 m water column supported by a horizontal aluminium beam with a nominal span of 1 m and thickness of 0.05 m, clamped at both ends. The flexible body uses <code>mkbound = 2</code>, <code>mkclamp = 1</code>, density 2700 kg/m³, Young's modulus 67.5 GPa, Poisson's ratio 0.34 and the plane-strain model. Staggered time stepping and Riemann stabilization are enabled.</p>
+<p><code>examples/flexstruc/05_HorizontalBeam/CaseHorizontalBeam_DBC_Def.xml</code> and <code>CaseHorizontalBeam_mDBC_Def.xml</code> represent a 2 m water column supported by a horizontal aluminum beam with a nominal span of 1 m and thickness of 0.05 m, clamped at both ends. The flexible body uses <code>mkbound = 2</code>, <code>mkclamp = 1</code>, density 2700 kg/m³, Young's modulus 67.5 GPa, Poisson's ratio 0.34 and the plane-strain model. Both variants use <code>dtstaggered=Y</code>, <code>rsterm=Y</code>, <code>dp=0.0025 m</code> and <code>TimeMax=1 s</code>.</p>
 <p>The setup follows the hydrostatic benchmark of <a href="https://doi.org/10.1016/j.cpc.2017.04.005">Fourey et al. (2017)</a>. It shares the nominal geometry and material properties of <code>examples/chronofea/01_HorizontalBeam</code>, but uses a particle continuum rather than the Euler beam formulation described in the <a href="../chronofea/">ChronoFEA guide</a>. Differences in discretization, boundary treatment and time integration must be accounted for before comparing displacement histories.</p>
 <h3 id="influence-of-the-fluid-timestep">Influence of the fluid timestep<a class="headerlink" href="#influence-of-the-fluid-timestep" title="Link to this heading">&para;</a></h3>
 <p>Staggered time stepping allows the fluid and structural solvers to advance using different timesteps according to their respective stability criteria.</p>
@@ -4983,41 +5027,41 @@ k=\left\lfloor\frac{\Delta t_f}{\Delta t_s}\right\rfloor,
 <td>Wave-loaded flexible strip with DBC and mDBC variants</td>
 </tr>
 <tr>
-<td><code>examples/flexstruc/05_HorizontalBeam/CaseHorizontalBeam_Def.xml</code></td>
-<td>Hydrostatic water column on a clamped horizontal beam</td>
+<td><code>examples/flexstruc/05_HorizontalBeam/CaseHorizontalBeam_DBC_Def.xml</code> and <code>CaseHorizontalBeam_mDBC_Def.xml</code></td>
+<td>Hydrostatic water column on a clamped horizontal beam with DBC and mDBC variants</td>
 </tr>
 </tbody>
 </table>
 <p>These paths identify complete source configurations. The excerpts explain their syntax and numerical choices; they do not establish physical validation, convergence or equivalence between DBC/mDBC, constitutive models or stabilization settings. Assess particle motion, clamp attachment, deformation and boundary interaction using the complete selected case and its available output tools. This guide does not define a new structural-output XML API or imply that every internal stress measure is automatically exported.</p>
 <h2 id="full-flexible-structures-xml-format-reference">Full Flexible Structures XML format reference<a class="headerlink" href="#full-flexible-structures-xml-format-reference" title="Link to this heading">&para;</a></h2>
-<p>Source: <code>doc/xml_format/_FmtXML_FlexibleStructure.xml</code>. The format below follows the v6.0 reference dated 4 December 2026. Decorative separators are represented as valid XML comments. It illustrates the structural body declaration; it is not a complete executable simulation. Its <code>...</code> denotes additional definitions.</p>
-<p>The example modulus and constitutive model are reference values, not defaults for every material. The reference explicitly sets <code>dtstaggered=0</code> and <code>rsterm=0</code>, with the parameter comments shown below. These illustrative settings are not defaults for every example; use the complete configuration of the selected case.</p>
+<p>Source: <code>doc/xml_format/_FmtXML_FlexibleStructure.xml</code>. The format below follows the current v6.0 reference. Decorative separators are represented as valid XML comments. It illustrates the structural body declaration; it is not a complete executable simulation. Its <code>...</code> denotes additional definitions.</p>
+<p>The example modulus and constitutive model are reference values, not defaults for every material. The reference explicitly sets <code>dtstaggered=N</code> and <code>rsterm=N</code>, with the parameter comments shown below. These illustrative settings are not defaults for every example; use the complete configuration of the selected case.</p>
 <p><strong>XML excerpt 17 — full-format-reference.</strong> Source: <code>doc/xml_format/_FmtXML_FlexibleStructure.xml</code>. This is an illustrative format, not a complete executable case.</p>
 <!-- source: doc/xml_format/_FmtXML_FlexibleStructure.xml; section: complete format reference (independent alternatives); lines: 1-24; kind: adapted -->
-<div class="highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt;</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="cm">&lt;!-- *** DualSPHysics (04-12-2026) *** --&gt;</span>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="cm">&lt;!-- *** class: JSphFlexStruc (JSphFlexStrucBody)  *** --&gt;</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="cm">&lt;!-- ======================================================================= --&gt;</span>
-</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="cm">&lt;!-- ======================================================================= --&gt;</span>
-</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="cm">&lt;!-- *** Example of available execution parameters. *** --&gt;</span>
-</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="cm">&lt;!-- An option can be overridden by commenting on the XML line, using          --&gt;</span><span class="w"> </span>
-</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="cm">&lt;!-- &lt;_parameter... or changing the key value.                                 --&gt;</span><span class="w"> </span>
-</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="nt">&lt;execution&gt;</span>
-</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="w">    </span><span class="nt">&lt;special&gt;</span>
-</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a><span class="w">        </span><span class="nt">&lt;flexstrucs&gt;</span>
-</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a><span class="w">            </span><span class="nt">&lt;flexstrucbody</span><span class="w"> </span><span class="na">mkbound=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">mkclamp=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
-</span><span id="__span-16-13"><a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a><span class="w">                </span><span class="nt">&lt;density</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1161.54&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Mass density&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-16-14"><a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a><span class="w">                </span><span class="nt">&lt;youngmod</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;3.5e6&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Young Modulus&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;Pa&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-16-15"><a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a><span class="w">                </span><span class="nt">&lt;poissratio</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.49&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Poisson ratio&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-16-16"><a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a><span class="w">                </span><span class="nt">&lt;constitmodel</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;3&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Constitutive model 1:Plane Strain (2D), 2:Plane Stress (2D), 3:St. Venant Kirchhoff (3D)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-16-17"><a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a><span class="w">                </span><span class="nt">&lt;hgfactor</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Hourglass correction factor: keep as low as possible (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-16-18"><a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a><span class="w">                </span><span class="nt">&lt;dtstaggered</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Enable staggered fluid-structure time stepping: 0=No, 1=Yes (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-16-19"><a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a><span class="w">                </span><span class="nt">&lt;rsterm</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Enable Riemann stabilisation to reduce stress noise: 0=No, 1=Yes (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-16-20"><a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a><span class="w">            </span><span class="nt">&lt;/flexstrucbody&gt;</span>
-</span><span id="__span-16-21"><a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a><span class="w">            </span>...
-</span><span id="__span-16-22"><a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a><span class="w">        </span><span class="nt">&lt;/flexstrucs&gt;</span>
-</span><span id="__span-16-23"><a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a><span class="w">    </span><span class="nt">&lt;/special&gt;</span>
-</span><span id="__span-16-24"><a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a><span class="nt">&lt;/execution&gt;</span>
+<div class="highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt;</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="cm">&lt;!-- *** DualSPHysics v6.0 *** --&gt;</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="cm">&lt;!-- *** class: JSphFlexStruc (JSphFlexStrucBody)  *** --&gt;</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="cm">&lt;!-- ======================================================================= --&gt;</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="cm">&lt;!-- ======================================================================= --&gt;</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="cm">&lt;!-- *** Example of available execution parameters. *** --&gt;</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="cm">&lt;!-- An option can be overridden by commenting on the XML line, using          --&gt;</span><span class="w"> </span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="cm">&lt;!-- &lt;_parameter... or changing the key value.                                 --&gt;</span><span class="w"> </span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="nt">&lt;execution&gt;</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="w">    </span><span class="nt">&lt;special&gt;</span>
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="w">        </span><span class="nt">&lt;flexstrucs&gt;</span>
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="w">            </span><span class="nt">&lt;flexstrucbody</span><span class="w"> </span><span class="na">mkbound=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">mkclamp=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
+</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a><span class="w">                </span><span class="nt">&lt;density</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1161.54&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Mass density&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-17-14"><a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a><span class="w">                </span><span class="nt">&lt;youngmod</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;3.5e6&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Young Modulus&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;Pa&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-17-15"><a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a><span class="w">                </span><span class="nt">&lt;poissratio</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.49&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Poisson ratio&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-17-16"><a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a><span class="w">                </span><span class="nt">&lt;constitmodel</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;3&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Constitutive model 1:Plane Strain (2D), 2:Plane Stress (2D), 3:St. Venant Kirchhoff (3D)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-17-17"><a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a><span class="w">                </span><span class="nt">&lt;hgfactor</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Hourglass correction factor: keep as low as possible (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-17-18"><a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a><span class="w">                </span><span class="nt">&lt;dtstaggered</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;N&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Enable staggered fluid-structure time stepping: Y/N (default=N)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-17-19"><a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a><span class="w">                </span><span class="nt">&lt;rsterm</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;N&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Enable Riemann stabilisation to reduce stress noise: Y/N (default=N)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-17-20"><a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a><span class="w">            </span><span class="nt">&lt;/flexstrucbody&gt;</span>
+</span><span id="__span-17-21"><a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a><span class="w">            </span>...
+</span><span id="__span-17-22"><a id="__codelineno-17-22" name="__codelineno-17-22" href="#__codelineno-17-22"></a><span class="w">        </span><span class="nt">&lt;/flexstrucs&gt;</span>
+</span><span id="__span-17-23"><a id="__codelineno-17-23" name="__codelineno-17-23" href="#__codelineno-17-23"></a><span class="w">    </span><span class="nt">&lt;/special&gt;</span>
+</span><span id="__span-17-24"><a id="__codelineno-17-24" name="__codelineno-17-24" href="#__codelineno-17-24"></a><span class="nt">&lt;/execution&gt;</span>
 </span></code></pre></div>
 <h2 id="references">References<a class="headerlink" href="#references" title="Link to this heading">&para;</a></h2>
 <p>O’Connor, J. and Rogers, B. D. (2021). <em>A fluid–structure interaction model for free-surface flows and flexible structures using smoothed particle hydrodynamics on a GPU</em>. Journal of Fluids and Structures, 104, 103312. DOI: <a href="https://doi.org/10.1016/j.jfluidstructs.2021.103312">10.1016/j.jfluidstructs.2021.103312</a>.</p>
@@ -5042,7 +5086,7 @@ k=\left\lfloor\frac{\Delta t_f}{\Delta t_s}\right\rfloor,
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 20:00:00 UTC">December 9, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 11:50:28 UTC">December 10, 2026</span>
   </span>
 
     

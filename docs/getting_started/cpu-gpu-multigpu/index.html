@@ -1064,7 +1064,7 @@
   <a href="#particle-exchange-synchronisation-and-numerical-work" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Particle exchange, synchronisation and numerical work
+        Particle exchange, synchronization and numerical work
       
     </span>
   </a>
@@ -3948,7 +3948,7 @@
   <a href="#particle-exchange-synchronisation-and-numerical-work" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Particle exchange, synchronisation and numerical work
+        Particle exchange, synchronization and numerical work
       
     </span>
   </a>
@@ -4189,7 +4189,7 @@
 <td>Main resource considerations</td>
 <td>Host memory and CPU resources available to the process</td>
 <td>Device memory, compatible CUDA software and driver</td>
-<td>Memory on each device, host resources, data exchange and synchronisation</td>
+<td>Memory on each device, host resources, data exchange and synchronization</td>
 </tr>
 <tr>
 <td>Compatibility</td>
@@ -4230,7 +4230,7 @@
 <h2 id="single-gpu-execution-with-cuda">Single-GPU execution with CUDA<a class="headerlink" href="#single-gpu-execution-with-cuda" title="Link to this heading">&para;</a></h2>
 <p>The single-GPU solver performs GPU computation using NVIDIA CUDA. The host CPU still performs management and other work; selecting a GPU does not eliminate CPU or host-memory requirements.</p>
 <p>The syntax <code>-gpu[:id]</code> means that <code>-gpu</code> selects GPU execution and that an optional identifier can be supplied, for example <code>-gpu:0</code>. The help does not define the automatic selection rule when the identifier is omitted. Confirm the CUDA devices reported by the actual solver and use an identifier available to that execution environment. Do not infer device identifiers from the order of cards in a system utility or assume that a Multi-GPU identifier list has identical numbering semantics.</p>
-<p>The particle data and working arrays must fit the selected device's usable memory. The number of particles alone does not determine the required memory: numerical features and associated arrays also contribute. A CUDA-capable NVIDIA GPU, a compatible driver and the runtime libraries required by the particular build are necessary. The available v6 sources do not establish universal minimum driver, CUDA toolkit or compute-capability versions; use the requirements accompanying the distributed build rather than requirements from an older release.</p>
+<p>The particle data and working arrays must fit the selected device's usable memory. The number of particles alone does not determine the required memory: numerical features and associated arrays also contribute. A CUDA-capable NVIDIA GPU, a compatible driver and the runtime libraries required by the particular build are necessary. The minimum CUDA Compute Capability is 6.0. A compatible NVIDIA driver is required; no specific minimum CUDA toolkit or NVIDIA driver version is prescribed here. The GPU and Multi-GPU executables use the same compilation options on Windows and Linux.</p>
 <p>Choosing one device with <code>-gpu:0</code> does not distribute a case over several GPUs. Multi-GPU execution uses its separate executable and options.</p>
 <h2 id="multi-gpu-execution">Multi-GPU execution<a class="headerlink" href="#multi-gpu-execution" title="Link to this heading">&para;</a></h2>
 <h3 id="single-node-architecture-and-domain-decomposition">Single-node architecture and domain decomposition<a class="headerlink" href="#single-node-architecture-and-domain-decomposition" title="Link to this heading">&para;</a></h3>
@@ -4241,16 +4241,16 @@
 <figcaption><strong>Figure 1:</strong> Domain decomposition over four GPUs in the implementation presented by Domínguez at the 8th DualSPHysics Workshop. The original diagram labels the parts GPU 1–4; these labels do not specify command-line device identifiers.</figcaption>
 </figure>
 <p>This implementation differs from the earlier MPI-based distributed implementation discussed in the same presentation. It uses shared host execution data within one process rather than separate MPI processes exchanging their own copies. Historical MPI supercomputer results should therefore not be treated as measurements of the present single-node execution method.</p>
-<p>The workshop describes a main CPU thread and one CPU thread per GPU. <strong>Standard C++ threads and CUDA streams</strong> provide host and device coordination. Host synchronisation uses <code>std::mutex</code> and <code>std::atomic</code>; CUDA streams and events support device synchronisation and overlap of computation with asynchronous transfers. Synchronisation may involve the main thread and all GPU threads, the GPU threads, or two particular threads.</p>
+<p>The workshop describes a main CPU thread and one CPU thread per GPU. <strong>Standard C++ threads and CUDA streams</strong> provide host and device coordination. Host synchronization uses <code>std::mutex</code> and <code>std::atomic</code>; CUDA streams and events support device synchronization and overlap of computation with asynchronous transfers. Synchronization may involve the main thread and all GPU threads, the GPU threads, or two particular threads.</p>
 <figure>
 <p><img alt="Main CPU thread coordinating thread0 and thread1, which manage GPU0 and GPU1" src="../../assets/images/getting_started/execution/host-threads-cuda.png" style="max-width:100%;height:auto;" width="600" />
   </p>
 <figcaption><strong>Figure 2:</strong> Main thread and per-GPU host threads in the workshop architecture. The arrows depict coordination of work and transfers; they do not represent OpenMP teams or MPI processes.</figcaption>
 </figure>
 <p>The supplied Multi-GPU executable documents a separate execution mode and its configuration interface. The detailed threading account above describes the published workshop architecture; changes to those internals in later builds require corresponding implementation documentation.</p>
-<h3 id="particle-exchange-synchronisation-and-numerical-work">Particle exchange, synchronisation and numerical work<a class="headerlink" href="#particle-exchange-synchronisation-and-numerical-work" title="Link to this heading">&para;</a></h3>
+<h3 id="particle-exchange-synchronisation-and-numerical-work">Particle exchange, synchronization and numerical work<a class="headerlink" href="#particle-exchange-synchronisation-and-numerical-work" title="Link to this heading">&para;</a></h3>
 <p>Neighbor interactions cross subdomain boundaries. A GPU therefore needs neighboring particle and cell information from adjacent subdomains, including halo data. Particles that move across a partition must migrate with their associated arrays. Rebalancing also redistributes data when a new partition is selected.</p>
-<p>These operations introduce work beyond the corresponding single-GPU computation: identifying exchanged particles, updating cell information, transferring arrays, assessing imbalance and synchronising dependent tasks. Asynchronous transfers can overlap useful calculation, but they do not remove all communication or synchronisation costs.</p>
+<p>These operations introduce work beyond the corresponding single-GPU computation: identifying exchanged particles, updating cell information, transferring arrays, assessing imbalance and synchronizing dependent tasks. Asynchronous transfers can overlap useful calculation, but they do not remove all communication or synchronization costs.</p>
 <p>Global operations also require coordination. The workshop identifies a global time-step decision, motions of bodies spanning GPUs, wave-gauge results and couplings such as Chrono and MoorDynPlus. The published design reuses SPH CUDA calculation code while introducing a different neighbor-list and Multi-GPU management path. Shared kernels alone do not establish numerical equivalence between execution modes. Validate the relevant physical quantities, conservation behavior and numerical tolerances for the intended case.</p>
 <p>The workshop describes particle exchange between GPUs. This does not mean that every transfer necessarily uses a direct hardware peer-to-peer route. The current <code>-mgp2p</code> option is disabled by default, and the actual transfer path depends on the build, configuration and device interconnect.</p>
 <h3 id="multi-gpu-command-line-controls">Multi-GPU command-line controls<a class="headerlink" href="#multi-gpu-command-line-controls" title="Link to this heading">&para;</a></h3>
@@ -4297,13 +4297,13 @@
 <p>The help also contains cell-domain and interaction controls, including <code>-cellfit</code>, <code>-cellrgauto</code> and <code>-cellxrange</code>. Preserve the supplied case configuration unless a documented reason requires changing it; these controls are not additional mandatory settings in the example below.</p>
 <p>The available help does not establish precedence or mutual-exclusion behavior when CPU, single-GPU and Multi-GPU selectors are combined. Each example selects one mode. Do not construct mixed-selector commands by assuming an undocumented precedence rule.</p>
 <h3 id="feature-compatibility-and-development-stage-limitations">Feature compatibility and development-stage limitations<a class="headerlink" href="#feature-compatibility-and-development-stage-limitations" title="Link to this heading">&para;</a></h3>
-<p>The following table concerns <strong><code>DualSPHysics6.0MGPU_win64.exe</code></strong>, including its CPU and single-GPU modes. It reflects the feature support confirmed by José M. Domínguez Alonso on 2 November 2026.</p>
+<p>The following table concerns <strong><code>DualSPHysics6.0MGPU_win64.exe</code></strong> and <strong><code>DualSPHysics6.0MGPU_linux64</code></strong>, including their CPU and single-GPU modes. It reflects the feature support confirmed by José M. Domínguez Alonso on 2 November 2026 and the common compilation options used on Windows and Linux.</p>
 <table>
 <thead>
 <tr>
 <th>Feature</th>
 <th>Multi-GPU mode</th>
-<th>CPU/single-GPU modes in this executable</th>
+<th>CPU/single-GPU modes in these executables</th>
 </tr>
 </thead>
 <tbody>
@@ -4351,7 +4351,7 @@
 </table>
 <p><strong>Not supported</strong> denotes a restriction of Multi-GPU mode: the executable reports a Multi-GPU limitation if that feature is requested with several GPUs, but allows it in CPU and single-GPU modes. <strong>Not included</strong> means the feature is absent from this executable in every mode, and the solver reports that the requested functionality is not included. These limits do not apply automatically to the standard CPU/GPU executables or to DualSPHysics v6 as a whole.</p>
 <p>ChronoFEA is distinct from other Project Chrono functionality. The supplied Multi-GPU help lists Project Chrono and MoorDynPlus couplings, and the distributed mooring example below uses two GPUs; neither establishes support or numerical validation for every coupled configuration. Other specialized formulations require their own executable-specific compatibility information.</p>
-<p>The Linux MGPU binary exposes CPU, single-GPU and Multi-GPU command-line selectors, but the Windows confirmation above does not establish identical Linux feature support. Use the support information for the particular Linux build before transferring specialized configurations.</p>
+<p>The distributed Linux Multi-GPU executable is <code>DualSPHysics6.0MGPU_linux64</code>. It exposes CPU, single-GPU and Multi-GPU command-line selectors and uses the same compilation options as the Windows executable.</p>
 <p>The workshop's suggested workstation sizes and test GPU counts are development and measurement context, not a verified current minimum or maximum device count. Likewise, a failure caused by too few detected GPUs does not establish an incompatibility of the physical or boundary formulation.</p>
 <h2 id="windows-bat-and-linux-shell-examples">Windows BAT and Linux shell examples<a class="headerlink" href="#windows-bat-and-linux-shell-examples" title="Link to this heading">&para;</a></h2>
 <p>The paths below are relative to <code>examples/main/01_DamBreak</code> in a distribution with <code>bin/windows</code> and <code>bin/linux</code> three directory levels above the case folder. Run commands from that case directory. The solver's first positional argument is the generated case prefix; the second is the output directory. A <code>_Def.xml</code> geometry definition is not a substitute for the initial files produced by GenCase.</p>
@@ -4617,9 +4617,9 @@
 <figcaption><strong>Figure 3:</strong> GPU ownership of particles during the workshop's SPHERIC benchmark at physical times of 0.5, 1.0 and 2.0 s. The original GPU color scales and time labels are retained. Changing particle distributions explain why workload balance can evolve during a simulation.</figcaption>
 </figure>
 <h2 id="selecting-and-checking-an-execution-mode">Selecting and checking an execution mode<a class="headerlink" href="#selecting-and-checking-an-execution-mode" title="Link to this heading">&para;</a></h2>
-<p>Choose an executable that supports the numerical features used by the case. CPU execution provides a route when an appropriate CPU build and sufficient host resources are available. Single-GPU execution requires one compatible device with enough memory. Multi-GPU execution can distribute a larger workload across supported devices, but introduces exchange and synchronisation costs and requires its own compatibility checks.</p>
+<p>Choose an executable that supports the numerical features used by the case. CPU execution provides a route when an appropriate CPU build and sufficient host resources are available. Single-GPU execution requires one compatible device with enough memory. Multi-GPU execution can distribute a larger workload across supported devices, but introduces exchange and synchronization costs and requires its own compatibility checks.</p>
 <p>Keep the physical case, particle spacing, numerical methods and requested outputs controlled when comparing backends. Record the solver version, CPU thread count or device identifiers, GPU count, memory use and elapsed time. Separate case generation and post-processing time from solver time when assessing a solver measurement. Compare scientifically relevant outputs with appropriate tolerances; neither the reuse of CUDA kernels nor a reproducibility option proves bitwise agreement between different backends.</p>
-<p>Use the compatibility table for the supplied Windows MGPU executable, and the help and release documentation for the actual build when selecting a mode. Check both whether a feature is included in that executable and whether it is supported in the requested mode. Historical scaling results do not guarantee current performance; confirm specialized combinations not covered by the available support information with the developers.</p>
+<p>Use the compatibility table for the distributed MGPU executables, and the help and release documentation for the actual build when selecting a mode. Check both whether a feature is included in that executable and whether it is supported in the requested mode. Historical scaling results do not guarantee current performance; confirm specialized combinations not covered by the available support information with the developers.</p>
 
 
 
@@ -4640,7 +4640,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 20:43:59 UTC">December 9, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 11:50:28 UTC">December 10, 2026</span>
   </span>
 
     

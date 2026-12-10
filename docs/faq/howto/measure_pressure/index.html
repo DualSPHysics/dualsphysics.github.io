@@ -3153,10 +3153,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#dambreak-positions-in-pressurepointstxt" class="md-nav__link">
+  <a href="#dambreak-positions-in-pressure_pointstxt" class="md-nav__link">
     <span class="md-ellipsis">
       
-        DamBreak: positions in PressurePoints.txt
+        DamBreak: positions in pressure_points.txt
       
     </span>
   </a>
@@ -3757,10 +3757,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#dambreak-positions-in-pressurepointstxt" class="md-nav__link">
+  <a href="#dambreak-positions-in-pressure_pointstxt" class="md-nav__link">
     <span class="md-ellipsis">
       
-        DamBreak: positions in PressurePoints.txt
+        DamBreak: positions in pressure_points.txt
       
     </span>
   </a>
@@ -3845,21 +3845,21 @@
 </thead>
 <tbody>
 <tr>
-<td>TXT file: <code>-points PressurePoints.txt</code></td>
-<td><code>examples/benchmarks/01_DamBreak</code></td>
+<td>TXT file: <code>-points pressure_points.txt</code></td>
+<td><code>examples/benchmarks/02_Dambreak</code></td>
 <td>Store and reuse several pressure-sensor positions.</td>
 </tr>
 <tr>
 <td>Inline point: <code>-pointsdef:pt=-0.450:0:0.093</code></td>
-<td><code>examples/benchmarks/02_Sloshing</code></td>
+<td><code>examples/benchmarks/01_Sloshing</code></td>
 <td>Specify a single position directly in the command.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="2-define-the-command-context">2. Define the command context<a class="headerlink" href="#2-define-the-command-context" title="Link to this heading">&para;</a></h2>
 <p>The commands below are <strong>post-processing fragments</strong>, used after simulation results exist. Their variables are defined in the corresponding benchmark BAT scripts. Work in the indicated benchmark folder, and define the context in the same Windows Command Prompt or BAT before using its command. They do not run GenCase or the solver. Paths in these fragments assume no spaces; quote directory arguments if needed.</p>
-<h3 id="dambreak-positions-in-pressurepointstxt">DamBreak: positions in <code>PressurePoints.txt</code><a class="headerlink" href="#dambreak-positions-in-pressurepointstxt" title="Link to this heading">&para;</a></h3>
-<p>Work in <code>examples/benchmarks/01_DamBreak/</code>. The context from <code>wDambreak_win64_GPU.bat</code> is:</p>
+<h3 id="dambreak-positions-in-pressure_pointstxt">DamBreak: positions in <code>pressure_points.txt</code><a class="headerlink" href="#dambreak-positions-in-pressure_pointstxt" title="Link to this heading">&para;</a></h3>
+<p>Work in <code>examples/benchmarks/02_Dambreak/</code>. The context from <code>wDambreak_win64_GPU.bat</code> is:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">set</span> <span class="nv">name</span><span class="p">=</span>Dambreak
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">set</span> <span class="nv">dirout</span><span class="p">=</span><span class="nv">%name%</span>_out
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">set</span> <span class="nv">diroutdata</span><span class="p">=</span><span class="nv">%dirout%</span>\data
@@ -3867,20 +3867,20 @@
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">set</span> <span class="nv">measuretool</span><span class="p">=</span><span class="s2">&quot;</span><span class="nv">%dirbin%</span><span class="s2">/MeasureTool_win64.exe&quot;</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">set</span> <span class="nv">dirout2</span><span class="p">=</span><span class="nv">%dirout%</span>\post
 </span></code></pre></div>
-<p>The existing <code>PressurePoints.txt</code> contains:</p>
+<p>The existing <code>pressure_points.txt</code> contains:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>POINTS
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>2.395500 -0.025500 0.026367 #P1:(2.395500,-0.025500,0.026367)
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>2.395500 -0.025500 0.066367 #P2:(2.395500,-0.025500,0.066367)
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>2.395500 -0.025500 0.106367 #P3:(2.395500,-0.025500,0.106367)
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>2.395500 -0.025500 0.146367 #P4:(2.395500,-0.025500,0.146367)
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>2.416500 -0.025500 0.166367 #P5:(2.416500,-0.025500,0.166367)
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>2.456500 -0.025500 0.166367 #P6:(2.456500,-0.025500,0.166367)
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>2.496500 -0.025500 0.166367 #P7:(2.496500,-0.025500,0.166367)
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>2.536500 -0.025500 0.166367 #P8:(2.536500,-0.025500,0.166367)
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>2.416500 -0.025500 0.161 #P5
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>2.456500 -0.025500 0.161 #P6
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>2.496500 -0.025500 0.161 #P7
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>2.536500 -0.025500 0.161 #P8
 </span></code></pre></div>
 <p><code>POINTS</code> is followed by Cartesian <code>x y z</code> triples in meters for this SI case. The <code>#P1</code>–<code>#P8</code> comments identify the sensors. These eight positions belong to this dam-break geometry; do not transfer them unchanged to another case.</p>
 <h3 id="sloshing-position-in-the-command">Sloshing: position in the command<a class="headerlink" href="#sloshing-position-in-the-command" title="Link to this heading">&para;</a></h3>
-<p>Work in <code>examples/benchmarks/02_Sloshing/</code>. The context from <code>wSloshingAcc_win64_GPU.bat</code> is:</p>
+<p>Work in <code>examples/benchmarks/01_Sloshing/</code>. The context from <code>wSloshingAcc_win64_GPU.bat</code> is:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">set</span> <span class="nv">name</span><span class="p">=</span>SloshingAcc
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">set</span> <span class="nv">dirout</span><span class="p">=</span><span class="nv">%name%</span>_out
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">set</span> <span class="nv">diroutdata</span><span class="p">=</span><span class="nv">%dirout%</span>\data
@@ -3891,7 +3891,7 @@
 <p>Here <code>-pointsdef:pt=-0.450:0:0.093</code> is the inline equivalent of a <code>POINTS</code> entry: one point at <code>(x, y, z) = (-0.450, 0, 0.093)</code> m. No external measurement TXT file is needed.</p>
 <h2 id="3-select-pressure-and-inspect-support">3. Select pressure and inspect support<a class="headerlink" href="#3-select-pressure-and-inspect-support" title="Link to this heading">&para;</a></h2>
 <p>For <strong>DamBreak</strong>, use:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">%measuretool%</span> -dirdata <span class="nv">%diroutdata%</span> -points PressurePoints.txt -onlytype:-all,+fluid -vars:-all,+press -kcusedummy:0 -kclimit:0.01 -savecsv <span class="nv">%dirout2%</span>/
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">%measuretool%</span> -dirdata <span class="nv">%diroutdata%</span> -points pressure_points.txt -onlytype:-all,+fluid -vars:-all,+press -kcusedummy:0 -kclimit:0.01 -savecsv <span class="nv">%dirout2%</span>/
 </span></code></pre></div>
 <p>For <strong>Sloshing</strong>, use its benchmark fragment:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nv">%measuretool%</span> -dirdata <span class="nv">%diroutdata%</span> -pointsdef:pt=-0.450:0:0.093 -onlytype:-all,+fluid -vars:-all,+press -kcusedummy:0 -kclimit:0.01 -savecsv <span class="nv">%dirout2%</span>/
@@ -3952,7 +3952,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 20:43:59 UTC">December 9, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 14:29:53 UTC">December 10, 2026</span>
   </span>
 
     
