@@ -521,6 +521,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -590,6 +594,62 @@
     
   
     Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../home/new_v6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    New in DualSPHysics v6.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../home/release_history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relase history
   
 
     
@@ -4595,7 +4655,7 @@ Reading this file for reference is allowed.
 <p><strong>Use for the tank variables</strong>: each <code>Tank*</code>-constant is the <strong>first boundary layer</strong>, that is, the node nearest to the wall moved Dp/2 outwards. For example, <code>Tankpx1 = roundposx(DefTankpx − Dpm)</code> is the node Dp/2 behind the wall at <span class="arithmatex">\(x=0\)</span>, and <code>Tankpx2 = roundposx(DefTankpx + DefTanksx + Dpm)</code> is the node nearest to Dp/2 behind the far wall. The wall surface used for the normals is then half a spacing back towards the fluid from these nodes.</p>
 <p><strong>Two possible outcomes</strong>: the position passed to the function is the real wall plus Dp/2, where the first boundary particle should be.</p>
 <ul>
-<li>If the wall is an integer number of spacings away from the reference walls, that position is already a node, and nothing requires adjustement, as shown in Figure 3. This is the case for the far-end wall, where the tank length, 3.22 m, is exactly 400·Dp.</li>
+<li>If the wall is an integer number of spacings away from the reference walls, that position is already a node, and nothing requires adjustment, as shown in Figure 3. This is the case for the far-end wall, where the tank length, 3.22 m, is exactly 400·Dp.</li>
 </ul>
 <figure id="fig-roundpos-exact" style="text-align: center;">
   <a href="../../assets/images/benchmarks/dambreak_3d/dambreak3d_roundpos_exact.svg" target="_blank" rel="noopener noreferrer">
