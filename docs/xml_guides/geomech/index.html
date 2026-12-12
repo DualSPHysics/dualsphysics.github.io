@@ -4622,9 +4622,9 @@ f=\alpha_\varphi I_1+\sqrt{J_2}-k_c,\qquad g=\alpha_\psi I_1+\sqrt{J_2}.
 <h3 id="druckerprager-calibration-and-dpctes">Drucker–Prager calibration and <code>DPCtes</code><a class="headerlink" href="#druckerprager-calibration-and-dpctes" title="Link to this heading">&para;</a></h3>
 <p>The Drucker–Prager surface can be compared with the Mohr–Coulomb shear-strength relation</p>
 <div class="arithmatex">\[
-\tau=c+\sigma_n\tan\varphi'.
+\tau=c+\sigma_n\tan\varphi.
 \]</div>
-<p>Here <span class="arithmatex">\(c\)</span> is cohesion and <span class="arithmatex">\(\varphi'\)</span> is the friction angle. Geomech uses a tension-positive sign convention: compressive normal stresses are negative. The prime notation in the strength parameters refers to effective stress, the stress carried by the granular skeleton through interparticle contacts.</p>
+<p>Here <span class="arithmatex">\(c\)</span> is cohesion and <span class="arithmatex">\(\varphi\)</span> is the friction angle. Geomech uses a tension-positive sign convention: compressive normal stresses are negative.</p>
 <figure>
 <p><img alt="Drucker–Prager and Mohr–Coulomb yield-surface comparisons in principal-stress space, including the circumscribed and middle-circle constructions." src="../../assets/images/xml_guide/geomech/drucker-prager-surfaces.png" style="max-width:100%;height:auto;" width="600" />
   </p>
@@ -4659,15 +4659,15 @@ f=\alpha_\varphi I_1+\sqrt{J_2}-k_c,\qquad g=\alpha_\psi I_1+\sqrt{J_2}.
 </table>
 <p>For option 1:</p>
 <div class="arithmatex">\[
-\begin{aligned}\alpha_\varphi&amp;=\frac{2\sin\varphi'}{\sqrt3(3-\sin\varphi')},\\k_c&amp;=\frac{6c\cos\varphi'}{\sqrt3(3-\sin\varphi')},\\\alpha_\psi&amp;=\frac{2\sin\psi}{\sqrt3(3-\sin\psi)}.\end{aligned}
+\begin{aligned}\alpha_\varphi&amp;=\frac{2\sin\varphi}{\sqrt3(3-\sin\varphi)},\\k_c&amp;=\frac{6c\cos\varphi}{\sqrt3(3-\sin\varphi)},\\\alpha_\psi&amp;=\frac{2\sin\psi}{\sqrt3(3-\sin\psi)}.\end{aligned}
 \]</div>
 <p>For option 2:</p>
 <div class="arithmatex">\[
-\begin{aligned}\alpha_\varphi&amp;=\frac{2\sin\varphi'}{\sqrt3(3+\sin\varphi')},\\k_c&amp;=\frac{6c\cos\varphi'}{\sqrt3(3+\sin\varphi')},\\\alpha_\psi&amp;=\frac{2\sin\psi}{\sqrt3(3+\sin\psi)}.\end{aligned}
+\begin{aligned}\alpha_\varphi&amp;=\frac{2\sin\varphi}{\sqrt3(3+\sin\varphi)},\\k_c&amp;=\frac{6c\cos\varphi}{\sqrt3(3+\sin\varphi)},\\\alpha_\psi&amp;=\frac{2\sin\psi}{\sqrt3(3+\sin\psi)}.\end{aligned}
 \]</div>
 <p>For option 3:</p>
 <div class="arithmatex">\[
-\begin{aligned}\alpha_\varphi&amp;=\frac{\tan\varphi'}{\sqrt{9+12\tan^2\varphi'}},\\k_c&amp;=\frac{3c}{\sqrt{9+12\tan^2\varphi'}},\\\alpha_\psi&amp;=\frac{\tan\psi}{\sqrt{9+12\tan^2\psi}}.\end{aligned}
+\begin{aligned}\alpha_\varphi&amp;=\frac{\tan\varphi}{\sqrt{9+12\tan^2\varphi}},\\k_c&amp;=\frac{3c}{\sqrt{9+12\tan^2\varphi}},\\\alpha_\psi&amp;=\frac{\tan\psi}{\sqrt{9+12\tan^2\psi}}.\end{aligned}
 \]</div>
 <p>These options define different relationships between the material properties and the Drucker–Prager constants. Option 1 is the default.</p>
 <p><strong>XML excerpt — yield-selection.</strong> Location: <code>case/execution/parameters</code>. Source: <code>examples/geomech/01_CylindricalGranularCollapse/CaseGranularCollapse3D_Def.xml</code>.</p>
@@ -4767,7 +4767,7 @@ f=\alpha_\varphi I_1+\sqrt{J_2}-k_c,\qquad g=\alpha_\psi I_1+\sqrt{J_2}.
 <p>Dilation describes volume increase during plastic shearing; contraction describes volume decrease. This behavior is related to grain rearrangement and the approach toward a constant-volume critical state as dilatancy decays. Strain softening describes a reduction in strength as the internal material structure degrades.</p>
 <p>The material properties evolve exponentially with equivalent plastic strain (Bui and Nguyen, 2021):</p>
 <div class="arithmatex">\[
-\begin{aligned}\psi&amp;=\psi_p\exp(-\eta_\psi\varepsilon_d^p),\\c'&amp;=c_r'+(c_p'-c_r')\exp(-\eta\varepsilon_d^p),\\\varphi'&amp;=\varphi_r'+(\varphi_p'-\varphi_r')\exp(-\eta\varepsilon_d^p).\end{aligned}
+\begin{aligned}\psi&amp;=\psi_p\exp(-\eta_\psi\varepsilon_d^p),\\c&amp;=c_r+(c_p-c_r)\exp(-\eta\varepsilon_d^p),\\\varphi&amp;=\varphi_r+(\varphi_p-\varphi_r)\exp(-\eta\varepsilon_d^p).\end{aligned}
 \]</div>
 <p><span class="arithmatex">\(\varepsilon_d^p\)</span> denotes equivalent plastic strain in the source, the subscript <span class="arithmatex">\(p\)</span> identifies peak values and <span class="arithmatex">\(r\)</span> identifies residual strength. The XML descriptions associate <code>n_soft</code> with the strength-decay coefficient <span class="arithmatex">\(\eta\)</span> and <code>n_psi</code> with the dilatancy-decay coefficient <span class="arithmatex">\(\eta_\psi\)</span>.</p>
 <figure>
@@ -4848,11 +4848,11 @@ f=\alpha_\varphi I_1+\sqrt{J_2}-k_c,\qquad g=\alpha_\psi I_1+\sqrt{J_2}.
 <p>In cDBC, the first-order-consistent interpolation is performed locally at the boundary particle without this ghost-point gradient extrapolation.</p>
 </div>
 <p>The cohesive collapse example uses mDBC with boundary normals. The currently supported Geomech <code>SlipMode</code> options on both CPU and GPU are <code>V0</code> (vel0) and <code>NS</code> (no-slip). <code>FS</code> (Free-slip) is currently unsupported.</p>
-<p><strong>XML excerpt — cohesive-boundary.</strong> Location: <code>case/execution/parameters</code>. Source: <code>examples/geomech/05_CohesiveGranularCollapse/CaseCohesiveGranCollapse3D_strainSofteningDlt_Def.xml</code>.</p>
+<p><strong>XML excerpt — boundary.</strong> Location: <code>case/execution/parameters</code>. Source: <code>examples/geomech/05_CohesiveGranularCollapse/CaseCohesiveGranCollapse3D_strainSofteningDlt_Def.xml</code>.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;Boundary&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;mDBC&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Boundary method: CDBC, mDBC (default=CDBC)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;SlipMode&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;V0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Slip mode for mDBC: NS:No-slip, V0:Vel=0 (default=V0); FS:Free-slip unsupported&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span></code></pre></div>
-<p><strong>XML excerpt — cohesive-normals.</strong> Location: <code>case/casedef</code>. Source: <code>examples/geomech/05_CohesiveGranularCollapse/CaseCohesiveGranCollapse3D_strainSofteningDlt_Def.xml</code>.</p>
+<p><strong>XML excerpt — normals.</strong> Location: <code>case/casedef</code>. Source: <code>examples/geomech/05_CohesiveGranularCollapse/CaseCohesiveGranCollapse3D_strainSofteningDlt_Def.xml</code>.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">&lt;normals&gt;</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="nt">&lt;distanceh</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;2.0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Maximum distance (H*distanceh) to compute normals data (default=2)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nt">&lt;geometryfile</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;[CaseName]_hdp_Actual.vtk&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;File with boundary geometry (VTK format)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4899,7 +4899,7 @@ f=\alpha_\varphi I_1+\sqrt{J_2}-k_c,\qquad g=\alpha_\psi I_1+\sqrt{J_2}.
 <h3 id="particle-shifting">Particle shifting<a class="headerlink" href="#particle-shifting" title="Link to this heading">&para;</a></h3>
 <p>Particle shifting regularizes the particle distribution. It is important for cohesive materials, which can develop particle clustering, and is commonly unnecessary for cohesionless simulations. This depends on the material and discretization.</p>
 <p>The cohesive-collapse inputs retain the following standard shifting selection.</p>
-<p><strong>XML excerpt — cohesive-shifting.</strong> Location: <code>case/execution/parameters</code>. Source: <code>examples/geomech/05_CohesiveGranularCollapse/CaseCohesiveGranCollapse3D_strainSofteningDlt_Def.xml</code>.</p>
+<p><strong>XML excerpt — shifting.</strong> Location: <code>case/execution/parameters</code>. Source: <code>examples/geomech/05_CohesiveGranularCollapse/CaseCohesiveGranCollapse3D_strainSofteningDlt_Def.xml</code>.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;Shifting&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;3&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Shifting mode 0:None, 1:Ignore bound, 2:Ignore fixed, 3:Full (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;ShiftCoef&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;-2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Coefficient for shifting computation (default=-2)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;ShiftTFS&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;2.75&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Threshold to detect free surface. Typically 1.5 for 2D and 2.75 for 3D, Set to 0 for internal flows (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -5124,7 +5124,7 @@ f=\alpha_\varphi I_1+\sqrt{J_2}-k_c,\qquad g=\alpha_\psi I_1+\sqrt{J_2}.
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 20:00:00 UTC">December 9, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 12, 2026 18:38:01 UTC">December 12, 2026</span>
   </span>
 
     

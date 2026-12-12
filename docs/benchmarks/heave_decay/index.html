@@ -4187,7 +4187,7 @@
   <a href="../../assets/images/benchmarks/_heavedecay.gif" target="_blank" rel="noopener noreferrer">
     <img src="../../assets/images/benchmarks/_heavedecay.gif" alt="Simulation of the Heave decay case." loading="lazy" style="width: 100%; max-width: 1100px; height: auto;">
   </a>
-  <figcaption>Heave decay: the float oscillating after its release.</figcaption>
+  <figcaption>Heave decay.</figcaption>
 </figure>
 
 <h2 id="case-configuration">Case configuration<a class="headerlink" href="#case-configuration" title="Link to this heading">&para;</a></h2>
@@ -4196,7 +4196,7 @@
   <a href="../../assets/images/benchmarks/heave_decay/heavedecay_setup.svg" target="_blank" rel="noopener noreferrer">
     <img src="../../assets/images/benchmarks/heave_decay/heavedecay_setup.svg" alt="Section of the tank with the float." style="width: 100%; max-width: 900px; height: auto;">
   </a>
-  <figcaption><strong>Figure 1:</strong> Section of the tank at $y=0$, with the float at its initial position and the damping regions. Dimensions in meters.</figcaption>
+  <figcaption><strong>Figure 1:</strong> Section of the tank at $y=0$, with the float at its initial position. Dimensions in meters.</figcaption>
 </figure>
 
 <table>
@@ -4211,7 +4211,7 @@
 <tr>
 <td>Tank</td>
 <td>2.40 × 2.40, open top</td>
-<td>centered on <span class="arithmatex">\(x=y=0\)</span>, floor at <span class="arithmatex">\(z=-0.99\)</span></td>
+<td>centered on <span class="arithmatex">\(x=y=0\)</span></td>
 </tr>
 <tr>
 <td>Water depth</td>
@@ -4278,19 +4278,19 @@
 </span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">PminXY=</span><span class="s">&quot;-TankHalf-Dpm-10*Dp&quot;</span><span class="w"> </span><span class="na">PminZ=</span><span class="s">&quot;-depth-Dpm-10*Dp&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span></code></pre></div>
 <p><strong>Particle spacing</strong>: <code>Dp</code> is one fifteenth of the radius of the float, 0.010 m.</p>
-<p><strong>Tank</strong>: the depth, the half width of the tank, and the top of the walls are rounded with <code>roundpos</code> to integer numbers of spacings: 0.99 m, 1.20 m, and 0.40 m. The lattice origin, <code>PminXY</code> and <code>PminZ</code>, is offset by Dp/2 so the walls, the floor, and the still-water level fall halfway between two nodes.</p>
-<p><strong>Initial position</strong>: <code>initialDraft</code> is the height of the bottom of the float at the start. At equilibrium, the bottom is at <span class="arithmatex">\(z=-0.188\)</span> m; the float starts <code>offsetZ</code> = 0.076 m higher, with its bottom at <span class="arithmatex">\(z=-0.112\)</span> m.</p>
+<p><strong>Tank</strong>: the depth, the half width of the tank, and the top of the walls are rounded with <code>roundpos</code> to integer numbers of spacings. The lattice origin, <code>PminXY</code> and <code>PminZ</code>, is offset by Dp/2 so the walls, the floor, and the still-water level fall between two nodes.</p>
+<p><strong>Initial position</strong>: <code>initialDraft</code> is the height of the bottom of the float at the start. At equilibrium, the bottom is at <span class="arithmatex">\(z=-0.188\)</span> m; the float starts <code>offsetZ</code> = 0.076 m higher, consistently with the experimental setup.</p>
 <h3 id="the-float">The float<a class="headerlink" href="#the-float" title="Link to this heading">&para;</a></h3>
 <p>The float is a cylinder of radius 0.150 m and height 0.137 m, on a hemisphere of the same radius (Figure 2).</p>
 <ul>
 <li><strong>Wall surface</strong>: the STL file <code>float1.stl</code>, used to compute the mDBC normals.</li>
-<li><strong>Particles</strong>: a sphere and a cylinder drawn with FreeDraw, in layers inside their surfaces.</li>
+<li><strong>Particles</strong>: are generated using sphere and a cylinder primitives drawn with FreeDraw, in layers inside their surfaces.</li>
 </ul>
 <figure id="fig-float" style="text-align: center;">
   <a href="../../assets/images/benchmarks/heave_decay/heavedecay_float.svg" target="_blank" rel="noopener noreferrer">
     <img src="../../assets/images/benchmarks/heave_decay/heavedecay_float.svg" alt="Shape and dimensions of the float." style="width: 100%; max-width: 900px; height: auto;">
   </a>
-  <figcaption><strong>Figure 2:</strong> The float at its initial position. Dimensions in meters.</figcaption>
+  <figcaption><strong>Figure 2:</strong> The float at the displaced position. Dimensions in meters.</figcaption>
 </figure>
 
 <h4 id="the-wall-surface">The wall surface<a class="headerlink" href="#the-wall-surface" title="Link to this heading">&para;</a></h4>
@@ -4549,7 +4549,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 12:52:32 UTC">December 11, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 12, 2026 18:38:01 UTC">December 12, 2026</span>
   </span>
 
     
