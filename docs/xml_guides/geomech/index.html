@@ -4675,11 +4675,18 @@ f=\alpha_\varphi I_1+\sqrt{J_2}-k_c,\qquad g=\alpha_\psi I_1+\sqrt{J_2}.
 </span></code></pre></div>
 <h3 id="elastic-perfectly-plastic-response">Elastic-perfectly plastic response<a class="headerlink" href="#elastic-perfectly-plastic-response" title="Link to this heading">&para;</a></h3>
 <p>The basic model combines elastic stiffness with pressure-dependent yielding. Young's modulus and Poisson's ratio govern the elastic response; cohesion and friction angle define strength. The non-dilatant, perfectly plastic comparison develops plastic deformation after reaching the yield condition without plastic volume change.</p>
-<figure>
-<p><img alt="Illustrated perfectly plastic shear response and stress paths under different confining pressures. Source axes and pressure labels are retained." src="../../assets/images/xml_guide/geomech/Figure3.svg" style="max-width:100%;height:auto;" width="720" />
-  </p>
-<figcaption><strong>Figure 3:</strong> Illustrated perfectly plastic shear response and stress paths under different confining pressures. Source axes and pressure labels are retained.</figcaption>
+<figure id="figure_3" style="text-align: center;">
+  <a href="../../assets/images/xml_guide/geomech/Figure3.svg" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/images/xml_guide/geomech/Figure3.svg" alt="Perfectly plastic shear response and stress paths under different confining pressures" style="width: 100%; max-width: 720px; height: auto;">
+  </a>
+  <figcaption><strong>Figure 3:</strong> Illustrated perfectly plastic shear response and stress paths under different confining pressures. Source axes and pressure labels are retained.</figcaption>
 </figure>
+
+<!-- <figure markdown>
+  ![Illustrated perfectly plastic shear response and stress paths under different confining pressures. Source axes and pressure labels are retained.](../assets/images/xml_guide/geomech/Figure3.svg){ width="720" style="max-width:100%;height:auto;" }
+  <figcaption><strong>Figure 3:</strong> Illustrated perfectly plastic shear response and stress paths under different confining pressures. Source axes and pressure labels are retained.</figcaption>
+</figure> -->
+
 <p>The left panel shows that the shear stress at yield increases with mean stress. At each pressure, the shear stress remains constant as shear strain accumulates beyond yield. The right panel shows the corresponding stress paths at constant mean stresses of 100, 150 and 200 kPa. Each path reaches the Drucker–Prager yield line, where further shearing produces plastic deformation with no plastic volumetric strain.</p>
 <p>The absence of plastic volume change belongs to the non-dilatant comparison. It is not a general restriction on the optional dilation and contraction configurations described below.</p>
 <h2 id="material-properties-and-their-xml-hierarchy">Material properties and their XML hierarchy<a class="headerlink" href="#material-properties-and-their-xml-hierarchy" title="Link to this heading">&para;</a></h2>
@@ -4770,11 +4777,18 @@ f=\alpha_\varphi I_1+\sqrt{J_2}-k_c,\qquad g=\alpha_\psi I_1+\sqrt{J_2}.
 \begin{aligned}\psi&amp;=\psi_p\exp(-\eta_\psi\varepsilon_d^p),\\c&amp;=c_r+(c_p-c_r)\exp(-\eta\varepsilon_d^p),\\\varphi&amp;=\varphi_r+(\varphi_p-\varphi_r)\exp(-\eta\varepsilon_d^p).\end{aligned}
 \]</div>
 <p><span class="arithmatex">\(\varepsilon_d^p\)</span> denotes equivalent plastic strain in the source, the subscript <span class="arithmatex">\(p\)</span> identifies peak values and <span class="arithmatex">\(r\)</span> identifies residual strength. The XML descriptions associate <code>n_soft</code> with the strength-decay coefficient <span class="arithmatex">\(\eta\)</span> and <code>n_psi</code> with the dilatancy-decay coefficient <span class="arithmatex">\(\eta_\psi\)</span>.</p>
-<figure>
-<p><img alt="Illustrated influence of dilation-angle decay and strength softening on shear response." src="../../assets/images/xml_guide/geomech/Figure4.svg" style="max-width:100%;height:auto;" width="720" />
-  </p>
-<figcaption><strong>Figure 4:</strong> Illustrated influence of dilation-angle decay and strength softening on shear response.</figcaption>
+<!-- <figure markdown>
+  ![Illustrated influence of dilation-angle decay and strength softening on shear response.](../assets/images/xml_guide/geomech/Figure4.svg){ width="720" style="max-width:100%;height:auto;" }
+  <figcaption><strong>Figure 4:</strong> Illustrated influence of dilation-angle decay and strength softening on shear response.</figcaption>
+</figure> -->
+
+<figure id="figure_4" style="text-align: center;">
+  <a href="../../assets/images/xml_guide/geomech/Figure4.svg" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/images/xml_guide/geomech/Figure4.svg" alt="Illustrated influence of dilation-angle decay and strength softening on shear response." style="width: 100%; max-width: 720px; height: auto;">
+  </a>
+  <figcaption><strong>Figure 4:</strong> Illustrated influence of dilation-angle decay and strength softening on shear response.</figcaption>
 </figure>
+
 <p>The comparison illustrates varying dilation decay and strength-softening rates under the stated shear-test conditions.</p>
 <p><strong>XML excerpt — evolving-material.</strong> Location: <code>case/execution/special</code>. Source: <code>examples/geomech/05_CohesiveGranularCollapse/CaseCohesiveGranCollapse3D_strainSofteningDlt_Def.xml</code>.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">&lt;geomech&gt;</span>
@@ -5124,7 +5138,7 @@ f=\alpha_\varphi I_1+\sqrt{J_2}-k_c,\qquad g=\alpha_\psi I_1+\sqrt{J_2}.
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 12, 2026 18:38:01 UTC">December 12, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 12, 2026 19:04:28 UTC">December 12, 2026</span>
   </span>
 
     

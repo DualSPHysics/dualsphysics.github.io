@@ -1852,10 +1852,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#the-wall-surface-for-mdbc-hdp" class="md-nav__link">
+  <a href="#the-wall-surface-for-mdbc" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The wall surface for mDBC (hdp)
+        The wall surface for mDBC
       
     </span>
   </a>
@@ -4154,10 +4154,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#the-wall-surface-for-mdbc-hdp" class="md-nav__link">
+  <a href="#the-wall-surface-for-mdbc" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The wall surface for mDBC (hdp)
+        The wall surface for mDBC
       
     </span>
   </a>
@@ -4545,10 +4545,10 @@ Reading this file for reference is allowed.
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="nt">&lt;pointmax</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;#PmaxX&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;#PmaxY&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;#PmaxZ&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nt">&lt;/definition&gt;</span>
 </span></code></pre></div>
-<p><strong>The lattice origin</strong>: the nodes are at <code>PminX + k·Dp</code>, so every node lies at Dp/2 + k·Dp from the wall surfaces. Each wall therefore falls exactly halfway between two nodes, whatever value of <code>Dp</code> is used, and so between the boundary particles and the fluid particles, as explained in <a href="../dambreak_3d/#from-real-geometry-to-particles">Dambreak 3D</a>. The ten extra spacings leave room for the boundary layers.</p>
+<p><strong>The lattice origin</strong>: the nodes are at <code>PminX + k·Dp</code>, so every node lies at Dp/2 + k·Dp from the wall surfaces. Each wall therefore falls exactly between two nodes, whatever value of <code>Dp</code> is used, and so between the boundary particles and the fluid particles. The ten extra <code>Dp</code> spacings leave room for the boundary layers, which are generated using the function <code>layers</code>, as shown later.</p>
 <p><strong>Generation bounds</strong>: particles can only be created and retained between <code>pointmin</code> and <code>pointmax</code>. You can imagine these bounds as the definition of the drawing area; the solver domain is set later by using instructions from <code>simulationdomain</code> (see <a href="#time-step-output-and-domain">Time step, output, and domain</a>).</p>
-<h3 id="the-wall-surface-for-mdbc-hdp">The wall surface for mDBC (hdp)<a class="headerlink" href="#the-wall-surface-for-mdbc-hdp" title="Link to this heading">&para;</a></h3>
-<p>The wall surface is drawn in its own list, <code>GeometryForNormals</code>, for the sake of clarity, and it is invoked in <code>mainlist</code> before drawing the particles:</p>
+<h3 id="the-wall-surface-for-mdbc">The wall surface for mDBC<a class="headerlink" href="#the-wall-surface-for-mdbc" title="Link to this heading">&para;</a></h3>
+<p>The wall surface is drawn in a separated list, <code>GeometryForNormals</code>, for the sake of clarity, and it is invoked in <code>mainlist</code> before drawing the particles:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">&lt;list</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;GeometryForNormals&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="nt">&lt;setactive</span><span class="w"> </span><span class="na">drawpoints=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">drawshapes=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nt">&lt;setshapemode&gt;</span>actual<span class="w"> </span>|<span class="w"> </span>bound<span class="nt">&lt;/setshapemode&gt;</span>
@@ -4566,7 +4566,7 @@ Reading this file for reference is allowed.
 </span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">    </span><span class="nt">&lt;resetdraw</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="nt">&lt;/list&gt;</span>
 </span></code></pre></div>
-<p><strong>Generating shapes</strong>: the flags <code>drawpoints="0"</code> and <code>drawshapes="1"</code> make the list draw surfaces only for all the commands in the list. <code>shapeout</code>, instead, saves them as <code>SloshingAcc_hdp_Actual.vtk</code>, and <code>resetdraw</code> clears them before the particles are drawn.</p>
+<p><strong>Generating shapes</strong>: the flags <code>drawpoints="0"</code> and <code>drawshapes="1"</code> make the list draw surfaces only for all the commands in the list. <code>shapeout</code>, instead, saves the shapes in a file named <code>SloshingAcc_hdp_Actual.vtk</code>; <code>resetdraw</code> clears the drawing cache before other features are drawn.</p>
 <p><strong>Geometry positioning</strong>: since the <code>Tank*</code> constants are the wall surfaces, the box is drawn directly through them, without <code>layers</code> (or better using the layer at 0). <code>boxfill all</code> draws the six faces of the closed tank, and <code>setnormalinvert invert="true"</code> reverses the direction of the normal to this surface, so positive values for the layer position are drawn outward.</p>
 <p><strong>Geometry function</strong>: the geometry is used to generate normal vectors for the boundary particles, and then used for the internal computation by mDBC.</p>
 <h3 id="drawing-particles">Drawing particles<a class="headerlink" href="#drawing-particles" title="Link to this heading">&para;</a></h3>
@@ -4932,7 +4932,7 @@ Reading this file for reference is allowed.
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 20:00:00 UTC">December 9, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 13, 2026 23:43:02 UTC">December 13, 2026</span>
   </span>
 
     
