@@ -4342,10 +4342,6 @@
 
 
 <h1 id="main-solver-parameters">Main Solver Parameters<a class="headerlink" href="#main-solver-parameters" title="Link to this heading">&para;</a></h1>
-<p style="margin-top: -2.5em; font-size: 0.95em; color: gray;">
-  Under review by José Domínguez and Alex Crespo
-</p>
-
 <h2 id="main-solver-parameters_1">Main solver parameters<a class="headerlink" href="#main-solver-parameters_1" title="Link to this heading">&para;</a></h2>
 <p><code>execution/parameters</code> defines the principal numerical and saving options. It does not generate the particles. Use the <strong>current textual identifiers</strong> for the options that now provide them; shifting uses NO, SK and ADV. The tables below group the distributed reference definitions by purpose.</p>
 <p>A documented default, an illustrative template value and a migration choice are different things. For example, the template illustrates <code>NoPenetration=Y</code> although its documented default is N, and <code>SaveExtraParts=0-100:10</code> although its documented default is 0. <code>TimeMax</code> and <code>TimeOut</code> require case-specific values. The current reference and reader use <code>DensityDT=NO</code> when omitted. Preserve an explicit <code>FO</code> when the case requires Fourtakas diffusion. Always specify the intended formulation rather than relying on an omitted option during migration.</p>
@@ -4501,9 +4497,9 @@
 <p>Density diffusion reduces density noise by adding a diffusive contribution to the continuity equation. The current core options are NO and FO. The historical presentation distinguishes Molteni diffusion, Fourtakas away from boundaries and the full Fourtakas application. The first two historical formulations are not available as current selectable equivalents. Replacing either with NO disables that contribution; it does not reproduce the original diffusion.</p>
 <p>The reader default is <code>NO</code>. Omitting DensityDT disables density diffusion; retain explicit <code>FO</code> to preserve a Fourtakas configuration. The representative case below explicitly selects <code>NO</code>.</p>
 <p>FO uses the hydrostatic-aware formulation discussed by the source, which calculates hydrostatic pressure locally and depends on gravity. Its treatment near severely truncated boundary support is one of the reasons for distinguishing it from the older interior-only application. The coefficient <code>DensityDTvalue</code> is separate from selecting the method.</p>
-<p>Divergence cleaning introduces an additional field coupled to the momentum equation and subject to damping. The developer reference comment is retained exactly: “Kappa parameter for Divergence Cleaning (equal to coefsound) (default=0)”. Set <code>DivCleanKp</code> equal to <code>coefsound</code> when using divergence cleaning. A value of 0 disables the formulation. The equality between these coefficients is recommended but is not enforced by the solver. Negative values are not a recommended configuration because XML and command-line handling differ.</p>
+<p>Divergence cleaning introduces an additional field coupled to the momentum equation and subject to damping. The reference comment is “Kappa parameter for Divergence Cleaning (equal to coefsound) (default=0)”. Set <code>DivCleanKp</code> equal to <code>coefsound</code> when using divergence cleaning. A value of 0 disables the formulation. The equality between these coefficients is recommended but is not enforced by the solver. Negative values are not a recommended configuration because XML and command-line handling differ.</p>
 <p>The command-line option <code>-divclean:&lt;Kp&gt;</code> takes precedence over the XML value; <code>-divclean:0</code> disables cleaning, while omitting the option preserves the XML selection.</p>
-<p>The inspected standard CPU and single-GPU paths require Symplectic integration and reject cleaning with Verlet. Both Variable Resolution paths reject it. MultiGPU support depends on the delivered executable and remains under developer confirmation; CPU or single-GPU acceptance does not establish support across MultiGPU builds.</p>
+<p>Divergence Cleaning requires Symplectic integration and is not compatible with Variable Resolution. The Multi-GPU solver supports Divergence Cleaning in CPU, single-GPU and Multi-GPU execution modes.</p>
 <p>The <a href="../../../examples_catalogue/catalogue/divclean/">Divergence Cleaning examples</a> provide three paired configurations, intended to compare runs with and without cleaning:</p>
 <table>
 <thead>
@@ -4895,15 +4891,6 @@
 </span></code></pre></div>
 <h2 id="numerical-relationships-behind-the-configuration">Numerical relationships behind the configuration<a class="headerlink" href="#numerical-relationships-behind-the-configuration" title="Link to this heading">&para;</a></h2>
 <p>For the hydrostatic density-diffusion correction underlying the current Fourtakas option, see G. Fourtakas, J. M. Domínguez, R. Vacondio and B. D. Rogers (2019), <em>Local Uniform Stencil (LUST) boundary condition for arbitrary 3-D boundaries in parallel smoothed particle hydrodynamics (SPH) models</em>, <em>Computers &amp; Fluids</em>, 190, 346–361, <a href="https://doi.org/10.1016/j.compfluid.2019.06.009">doi:10.1016/j.compfluid.2019.06.009</a>. The density-diffusion background below retains the distinction between this correction and the historical alternatives.</p>
-<div class="admonition danger">
-<p class="admonition-title">Editorial review: potential content for Theory</p>
-<p>This material has been provisionally identified as theoretical content. The reviewer is asked to assess whether it should:</p>
-<ul>
-<li>Remain in this XML Guide.</li>
-<li>Be summarized here and developed further in Theory.</li>
-<li>Be moved entirely to Theory once that section is completed.</li>
-</ul>
-<hr />
 <p>The following relationships explain the numerical settings discussed in the general presentation. They describe the source formulations and notation; they are not a substitute for a complete discretization, implementation-specific boundary treatment or stability analysis. Historical alternatives are identified explicitly where the current parameter interface no longer selects them.</p>
 <h3 id="pressure-gravity-and-artificial-viscosity">Pressure, gravity and artificial viscosity<a class="headerlink" href="#pressure-gravity-and-artificial-viscosity" title="Link to this heading">&para;</a></h3>
 <div class="arithmatex">\[
@@ -5005,7 +4992,6 @@ L_i^{\mathrm{ALE}}=c_0^2D_i+A_i-\alpha_i\psi_i.
 \mathbf v_a^{n+1}=\mathbf v_a^{n-1/2}+\frac{\Delta t}{2}\mathbf F_a^{n+1/2},\qquad\mathbf r_a^{n+1}=\mathbf r_a^{n+1/2}+\frac{\Delta t}{2}\mathbf v_a^{n+1}
 \]</div>
 <p>These source schematics are not a complete derivation of every state update. Their temporal-index notation should not be used to implement or change the solver independently of its full integration algorithm.</p>
-</div>
 <p>See <a href="../gauges_accelerations_output/#time-step-diagnostics-and-saving-schedules">Gauges, Accelerations and Output Control</a> for separate diagnostic and variable-saving settings.</p>
 
 
@@ -5027,7 +5013,7 @@ L_i^{\mathrm{ALE}}=c_0^2D_i+A_i-\alpha_i\psi_i.
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 20:00:00 UTC">December 9, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 14, 2026 10:48:05 UTC">December 14, 2026</span>
   </span>
 
     

@@ -4444,10 +4444,6 @@
 
 
 <h1 id="modified-dynamic-boundary-conditions">Modified Dynamic Boundary Conditions<a class="headerlink" href="#modified-dynamic-boundary-conditions" title="Link to this heading">&para;</a></h1>
-<p style="margin-top: -2.5em; font-size: 0.95em; color: gray;">
-  Under review by Aaron English and José Domínguez
-</p>
-
 <p><em>Boundary geometry, normal vectors, slip modes and no-penetration configuration in DualSPHysics v6.</em></p>
 <h2 id="boundary-treatment-and-xml-organisation">Boundary treatment and XML organization<a class="headerlink" href="#boundary-treatment-and-xml-organisation" title="Link to this heading">&para;</a></h2>
 <p>The modified Dynamic Boundary Condition (mDBC) uses information reconstructed from inside the fluid to prescribe the state of boundary particles. A normal vector connects each boundary particle to the physical boundary surface, and reflection across that surface defines a ghost node inside the fluid. Fluid neighbors around the ghost node provide the data used in the reconstruction. This differs from DBC, in which the boundary-particle density evolves through the continuity equation and the associated pressure supplies the repulsive interaction. The mDBC formulation addresses the non-physical boundary density and pressure, and the fluid–wall separation associated with DBC. These are motivations for the method, rather than an accuracy guarantee for an arbitrary case.</p>
@@ -4743,15 +4739,6 @@
 </table>
 <h2 id="density-reconstruction-and-slip-modes">Density reconstruction and slip modes<a class="headerlink" href="#density-reconstruction-and-slip-modes" title="Link to this heading">&para;</a></h2>
 <h3 id="ghost-node-density-and-pressure">Ghost-node density and pressure<a class="headerlink" href="#ghost-node-density-and-pressure" title="Link to this heading">&para;</a></h3>
-<div class="admonition danger">
-<p class="admonition-title">Editorial review: potential content for Theory</p>
-<p>This material has been provisionally identified as theoretical content. The reviewer is asked to assess whether it should:</p>
-<ul>
-<li>Remain in this XML Guide.</li>
-<li>Be summarized here and developed further in Theory.</li>
-<li>Be moved entirely to Theory once that section is completed.</li>
-</ul>
-<hr />
 <p>The original mDBC formulation, selected by <code>M22</code>, reconstructs the ghost-node density and its gradient using the Liu and Liu correction matrix, with a normalized Shepard fallback when the matrix cannot be inverted. Fluid particles interact with the boundary particles in their kernel support. In three dimensions, its local system can be written as</p>
 <div class="arithmatex">\[
 \mathbf A_g\begin{bmatrix}\rho_g&amp;\partial_x\rho_g&amp;\partial_y\rho_g&amp;\partial_z\rho_g\end{bmatrix}^{T}=\mathbf b_g.
@@ -4779,22 +4766,13 @@ p_b=p_g+\rho_0\big[(\mathbf g-\mathbf a_b)\cdot\widehat{\mathbf n}_b\big]
 \]</div>
 <p>Here <span class="arithmatex">\(c_0\)</span> is the reference speed of sound, <span class="arithmatex">\(\rho_0\)</span> the reference density, <span class="arithmatex">\(\mathbf a_b\)</span> the boundary acceleration and <span class="arithmatex">\(\widehat{\mathbf n}_b\)</span> the unit normal. The unit direction in these equations is distinct from the geometric displacement supplied to normal generation. These relations describe the boundary reconstruction; they do not replace the fluid equation-of-state configuration.</p>
 <p>The newer method also checks the divergence of position at the ghost node to distinguish submerged and unsubmerged boundary particles. Submerged particles have their density, pressure and velocity updated. Unsubmerged particles are switched off for fluid interaction and assigned reference density. This interaction state is not removal of boundary geometry.</p>
-<p><figure markdown>
-  <img alt="Boundary particles below and above the fluid surface illustrate the distinction between submerged particles participating in reconstruction and unsubmerged particles switched off for fluid interaction." src="../../assets/images/xml_guide/mdbc/submerged-boundary.png" style="max-width:100%;height:auto;" width="330" />
-  <figcaption><strong>Figure 8:</strong> Boundary particles below and above the fluid surface illustrate the distinction between submerged particles participating in reconstruction and unsubmerged particles switched off for fluid interaction.</figcaption>
-</figure></p>
-</div>
+<figure>
+<p><img alt="Boundary particles below and above the fluid surface illustrate the distinction between submerged particles participating in reconstruction and unsubmerged particles switched off for fluid interaction." src="../../assets/images/xml_guide/mdbc/submerged-boundary.png" style="max-width:100%;height:auto;" width="330" />
+  </p>
+<figcaption><strong>Figure 8:</strong> Boundary particles below and above the fluid surface illustrate the distinction between submerged particles participating in reconstruction and unsubmerged particles switched off for fluid interaction.</figcaption>
+</figure>
 <p>DualSPHysics v6.0 provides two mDBC density treatments. The original <code>M22</code> formulation extrapolates density from the ghost node, whereas the newer treatment used with <code>NS</code>, <code>FS</code> and <code>V0</code> determines the boundary density using pressure cloning.</p>
 <h3 id="velocity-conditions">Velocity conditions<a class="headerlink" href="#velocity-conditions" title="Link to this heading">&para;</a></h3>
-<div class="admonition danger">
-<p class="admonition-title">Editorial review: potential content for Theory</p>
-<p>This material has been provisionally identified as theoretical content. The reviewer is asked to assess whether it should:</p>
-<ul>
-<li>Remain in this XML Guide.</li>
-<li>Be summarized here and developed further in Theory.</li>
-<li>Be moved entirely to Theory once that section is completed.</li>
-</ul>
-<hr />
 <p>Let <span class="arithmatex">\(\mathbf u_w\)</span> denote wall velocity and <span class="arithmatex">\(\mathbf u_g\)</span> the interpolated ghost-node velocity. The normalized interpolation is</p>
 <div class="arithmatex">\[
 \mathbf u_g=\frac{\sum_j\mathbf u_j V_jW_{gj}}{\sum_jV_jW_{gj}}.
@@ -4820,7 +4798,6 @@ p_b=p_g+\rho_0\big[(\mathbf g-\mathbf a_b)\cdot\widehat{\mathbf n}_b\big]
 \]</div>
 <p>Here <span class="arithmatex">\(\nu\)</span> is kinematic viscosity, <span class="arithmatex">\(\mathbf r_{ij}\)</span> is particle separation and <span class="arithmatex">\(\mathbf u_{ij}\)</span> denotes the relative velocity appropriate to the term. For a boundary neighbor, the viscous contribution uses the tangential boundary velocity, while continuity uses wall velocity. These equations explain the laminar treatment; artificial-viscosity cases retain their own selected formulation.</p>
 <p>For free slip, the teaching relation is <span class="arithmatex">\(\mathbf u_b=\mathbf u_g\)</span>, with the tangential component obtained by the same projection. This relation describes the reconstructed boundary state and should not be read as cancelling the separate normal-wall treatment of a moving boundary. The <code>V0</code> option instead imposes the wall velocity, giving zero boundary velocity for a stationary wall, while retaining the newer density reconstruction. <code>M22</code> also imposes wall velocity but retains the original density extrapolation.</p>
-</div>
 <p>For <code>NS</code> and <code>FS</code>, the ghost-node velocity is interpolated from neighboring fluid particles. The selected slip mode determines how this velocity is used to reconstruct the boundary state. For no slip (<code>NS</code>), the boundary velocity is reconstructed as <span class="arithmatex">\(\mathbf u_b=2\mathbf u_w-\mathbf u_g\)</span>, where <span class="arithmatex">\(\mathbf u_w\)</span> is the wall velocity and <span class="arithmatex">\(\mathbf u_g\)</span> is the interpolated ghost-node velocity. For a stationary wall, <span class="arithmatex">\(\mathbf u_b=-\mathbf u_g\)</span>.</p>
 <p>For free slip (<code>FS</code>), the interpolated ghost-node velocity is used for the tangential boundary treatment. This does not replace the separate treatment of normal wall motion. For boundary neighbors, the viscous contribution uses the tangential reconstructed velocity, whereas the boundary contribution to the density-gradient continuity calculation uses the wall velocity. Further details will be provided in Theory. This viscous distinction concerns the laminar formulation; artificial-viscosity cases retain their own selected formulation.</p>
 <p>The <code>V0</code> option prescribes the wall velocity at boundary particles while retaining the newer density reconstruction. <code>M22</code> also uses the wall velocity but retains the original density extrapolation.</p>
@@ -4875,15 +4852,6 @@ p_b=p_g+\rho_0\big[(\mathbf g-\mathbf a_b)\cdot\widehat{\mathbf n}_b\big]
 <p><code>Boundary=mDBC</code> activates the uniform method, and <code>SlipMode</code> chooses its velocity/density treatment. The documented default slip mode is <code>NS</code>. <code>NoPenetration</code> is a separate Boolean parameter, with <code>N</code> as its default. Set it explicitly when comparing options. Use the named v6 values shown here; older numeric boundary and slip selections are deprecated.</p>
 <h2 id="additional-no-penetration-correction">Additional no-penetration correction<a class="headerlink" href="#additional-no-penetration-correction" title="Link to this heading">&para;</a></h2>
 <p><code>NoPenetration=Y</code> activates an additional near-wall velocity correction for <code>NS</code>, <code>FS</code> and <code>V0</code>. It does not select free slip or no slip, and it does not make inaccurate normals acceptable. <code>N</code> disables this extra correction; the selected boundary condition still remains active.</p>
-<div class="admonition danger">
-<p class="admonition-title">Editorial review: potential content for Theory</p>
-<p>This material has been provisionally identified as theoretical content. The reviewer is asked to assess whether it should:</p>
-<ul>
-<li>Remain in this XML Guide.</li>
-<li>Be summarized here and developed further in Theory.</li>
-<li>Be moved entirely to Theory once that section is completed.</li>
-</ul>
-<hr />
 <p>The correction acts on nearby fluid particles approaching an enabled boundary. The current implementation first restricts boundary neighbors by particle separation, projected distance and normal length, then treats each Cartesian component separately. Consequently, proximity alone does not imply that a correction will be applied.</p>
 <p>For the following description, <span class="arithmatex">\(\mathbf N=\mathbf x_g-\mathbf x_b=2\mathbf N_s\)</span> is the internal displacement to the ghost node, <span class="arithmatex">\(N=|\mathbf N|\)</span>, <span class="arithmatex">\(\widehat{\mathbf n}=\mathbf N/N\)</span>, and <span class="arithmatex">\(\mathbf r=\mathbf x_f-\mathbf x_b\)</span>. The initial geometric gates are</p>
 <div class="arithmatex">\[
@@ -4905,11 +4873,11 @@ f(q_k)=32q_k^3-48q_k^2+18q_k.
 \delta u_k=-f(q_k)(u_{f,k}-u_{w,k})\widehat n_k^{\,2}.
 \]</div>
 <p>The accepted contributions are averaged separately for each direction before application. Particles moving away from the boundary receive no contribution from that component. The ratio is limited to 0.25–0.75; the cubic factor decreases from 2 to 0 over that interval. These are algorithm constants, not additional XML parameters to add to the case.</p>
-<p><figure markdown>
-  <img alt="Near-wall distances and velocity directions in the no-penetration mechanism." src="../../assets/images/xml_guide/mdbc/no-penetration-mechanism.png" style="max-width:100%;height:auto;" width="720" />
-  <figcaption><strong>Figure 9:</strong> Near-wall distances and velocity directions in the no-penetration mechanism. The schematic illustrates the geometry; the component-wise conditions above define when the correction applies.</figcaption>
-</figure></p>
-</div>
+<figure>
+<p><img alt="Near-wall distances and velocity directions in the no-penetration mechanism." src="../../assets/images/xml_guide/mdbc/no-penetration-mechanism.png" style="max-width:100%;height:auto;" width="720" />
+  </p>
+<figcaption><strong>Figure 9:</strong> Near-wall distances and velocity directions in the no-penetration mechanism. The schematic illustrates the geometry; the component-wise conditions above define when the correction applies.</figcaption>
+</figure>
 <p><code>NoPenetration=Y</code> enables an additional correction for fluid particles approaching a nearby boundary relative to its motion. This option is configured separately from <code>SlipMode</code> and is available with <code>NS</code>, <code>FS</code> and <code>V0</code>, but not <code>M22</code>.</p>
 <h2 id="comparing-configurations-in-package-cases">Comparing configurations in package cases<a class="headerlink" href="#comparing-configurations-in-package-cases" title="Link to this heading">&para;</a></h2>
 <h3 id="sloshing-with-moving-walls">Sloshing with moving walls<a class="headerlink" href="#sloshing-with-moving-walls" title="Link to this heading">&para;</a></h3>
@@ -5265,7 +5233,7 @@ F_i=\frac{\sum_j F_j(m_j/\rho_j)W_{ij}}{\sum_j(m_j/\rho_j)W_{ij}}.
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 10:59:48 UTC">December 10, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 14, 2026 10:48:05 UTC">December 14, 2026</span>
   </span>
 
     

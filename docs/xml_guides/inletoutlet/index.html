@@ -4744,10 +4744,6 @@
 
 
 <h1 id="inletoutlet-boundary-conditions">Inlet/Outlet boundary conditions<a class="headerlink" href="#inletoutlet-boundary-conditions" title="Link to this heading">&para;</a></h1>
-<p style="margin-top: -2.5em; font-size: 0.95em; color: gray;">
-  Under review by Angelo Tafuni and Corrado Altomare
-</p>
-
 <p><em>Open-boundary zones, imposed and reconstructed flow variables, free-surface treatment and external mesh data in DualSPHysics v6.</em></p>
 <h2 id="open-boundaries-and-the-buffer-zone-method">Open boundaries and the buffer-zone method<a class="headerlink" href="#open-boundaries-and-the-buffer-zone-method" title="Link to this heading">&para;</a></h2>
 <p>Inlet/Outlet conditions allow fluid to cross an open boundary without representing that boundary as an impermeable wall. Buffer particles occupy layers outside the main fluid region. They provide neighboring particles near the domain edge, where simply truncating the fluid distribution would leave incomplete kernel support. The algorithm creates, converts or removes particles as flow passes through the interface and as the buffer is refilled.</p>
@@ -4814,15 +4810,6 @@
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nt">&lt;/useboxlimit&gt;</span>
 </span></code></pre></div>
 <h3 id="reconstruction-order-and-arithmetic-precision">Reconstruction order and arithmetic precision<a class="headerlink" href="#reconstruction-order-and-arithmetic-precision" title="Link to this heading">&para;</a></h3>
-<div class="admonition danger">
-<p class="admonition-title">Editorial review: potential content for Theory</p>
-<p>This material has been provisionally identified as theoretical content. The reviewer is asked to assess whether it should:</p>
-<ul>
-<li>Remain in this XML Guide.</li>
-<li>Be summarized here and developed further in Theory.</li>
-<li>Be moved entirely to Theory once that section is completed.</li>
-</ul>
-<hr />
 <p>Extrapolation places ghost nodes in the fluid and reconstructs a field and its first derivatives there. The corrected SPH approximation follows the Liu and Liu approach. In two dimensions, three unknowns are recovered: the field and its x and z derivatives. In three dimensions, the y derivative supplies a fourth unknown.</p>
 <p class="xml-guide-inline-math">With <span class="arithmatex">\(g\)</span> denoting a ghost node and <span class="arithmatex">\(j\)</span> a neighboring fluid particle, let <span class="arithmatex">\(V_j=m_j/\rho_j\)</span>, <span class="arithmatex">\(q_j=(1,x_j-x_g,z_j-z_g)\)</span> in 2D, and add <span class="arithmatex">\(y_j-y_g\)</span> in the corresponding 3D coordinate order. Define <span class="arithmatex">\(D_0W=W\)</span> and <span class="arithmatex">\(D_\alpha W=\partial_\alpha W\)</span>. The correction system can be written as</p>
 <div class="arithmatex">\[
@@ -4836,7 +4823,6 @@
 <div class="arithmatex">\[
 f_o=f_g+(\mathbf r_o-\mathbf r_g)\cdot\nabla f_g.
 \]</div>
-</div>
 <p>In practice, reconstruction order and arithmetic precision are separate choices: <code>determlimit</code> controls the correction threshold and fallback, while <code>extrapolatemode</code> selects the arithmetic precision. Figure 2 illustrates the buffer particles and ghost nodes involved in the reconstruction. The <a href="#further-reading">Liu and Liu (2006) reference</a> provides background on particle consistency.</p>
 <p><code>determlimit</code> sets the determinant threshold for this correction. <code>1e-3</code> is the documented first-order selection; <code>1e+3</code> selects the more robust zeroth-order treatment used by the examples. If the determinant does not meet the threshold, the implementation uses the normalized kernel sum when its supporting sum is non-zero. The higher threshold is not an instruction to change the physical flow conditions.</p>
 <p><strong>XML excerpt 3 — determinant-threshold.</strong> XML location: <code>case/execution/special/inout</code>. Source: <code>examples/inletoutlet/01_FlowCylinder/CaseFlowCylinder_Re020_Def.xml</code>. This selection requires its surrounding case or zone; it is not a complete simulation.</p>
@@ -5258,7 +5244,7 @@ f_o=f_g+(\mathbf r_o-\mathbf r_g)\cdot\nabla f_g.
 <tbody>
 <tr>
 <td><code>magnitude/@v</code></td>
-<td>Use the sampled magnitude along the inlet direction, or the available velocity components</td>
+<td>Select scalar <code>VelDir</code> input when true, or three-component <code>Vel</code> input when false; <code>VelDir</code> is a signed velocity projection, not the velocity norm</td>
 </tr>
 <tr>
 <td><code>reverse/@v</code></td>
@@ -5278,7 +5264,7 @@ f_o=f_g+(\mathbf r_o-\mathbf r_g)\cdot\nabla f_g.
 </tr>
 <tr>
 <td><code>setvelmul</code>, <code>setveladd</code></td>
-<td>Apply component-wise multiplication and addition to velocity data</td>
+<td>Apply component-wise multiplication followed by addition to vector <code>Vel</code> data; in the inspected implementation these operations do not affect scalar <code>VelDir</code> data</td>
 </tr>
 </tbody>
 </table>
@@ -5353,7 +5339,7 @@ f_o=f_g+(\mathbf r_o-\mathbf r_g)\cdot\nabla f_g.
 </tr>
 </tbody>
 </table>
-<p>The velocity-representation row describes the input data. In particular, an optional <code>velz</code> column in a grid file should not be taken as a guarantee that vertical velocity is preserved in the receiving buffer. The vector-transformation comparison does not establish multiplication or addition behavior for scalar <code>VelDir</code> data. Spatial interpolation support also does not establish equivalence of every CPU/GPU configuration.</p>
+<p>The velocity-representation row describes the input data. In particular, an optional <code>velz</code> column in a grid file should not be taken as a guarantee that vertical velocity is preserved in the receiving buffer. The vector-transformation comparison does not establish multiplication or addition behavior for scalar <code>VelDir</code> data. Spatial interpolation support also does not establish equivalence of every CPU/GPU configuration. In the inspected implementation, reversal is applied before multiplication and addition.</p>
 <p>The input dataset should cover the entire spatial extent of the inlet/outlet buffer. The two interpolation methods may behave differently outside the supplied data range and should not be assumed to provide equivalent results.</p>
 <p>The <code>gridveldata</code> approach supports active wave absorption (AWAS) for inlet/outlet zones aligned with the X-axis. This functionality is particularly relevant for one-way coupling with external wave models. The current <code>meshdata</code> implementation does not support this inlet/outlet AWAS configuration.</p>
 <p>The example <code>examples/wavecoupling/07_Inlet_AWAS_Coupling</code> illustrates one-way coupling between SWASH and DualSPHysics using <code>gridveldata</code>. Velocity profiles obtained from SWASH are interpolated onto fixed vertical positions and supplied to the inlet buffer. Free-surface elevation is prescribed separately, while AWAS uses local water-level measurements to correct the imposed velocity and reduce wave reflections.</p>
@@ -6262,7 +6248,7 @@ f_o=f_g+(\mathbf r_o-\mathbf r_g)\cdot\nabla f_g.
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 14:45:42 UTC">December 11, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 14, 2026 10:48:05 UTC">December 14, 2026</span>
   </span>
 
     

@@ -7,7 +7,7 @@
 :root {
   --hat-size: 1.0rem;      /* width of the hat */
   --hat-x: 3.0rem;        /* left/right */
-  --hat-y: 0.1rem;       /* up/down: negative moves it up */
+  --hat-y: 0.75rem;       /* up/down: negative moves it up */
   --hat-rotate: 32deg;    /* tilt: negative tilts it to the left */
 }
 

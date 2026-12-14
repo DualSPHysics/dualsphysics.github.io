@@ -4232,10 +4232,6 @@
 
 
 <h1 id="wave-generation-and-absorption">Wave Generation and Absorption<a class="headerlink" href="#wave-generation-and-absorption" title="Link to this heading">&para;</a></h1>
-<p style="margin-top: -2.5em; font-size: 0.95em; color: gray;">
-  Under review by Corrado Altomare
-</p>
-
 <h2 id="regular-and-irregular-wave-paddles">Regular and irregular wave paddles<a class="headerlink" href="#regular-and-irregular-wave-paddles" title="Link to this heading">&para;</a></h2>
 <p>A wave paddle consists of moving boundary particles identified by a boundary marker (<code>mkbound</code>). These particles must be associated with an appropriate motion object (<code>objreal</code>) and a null movement, as their motion is prescribed by the wave-generation configuration.</p>
 <p>In this example, the wavemaker uses the motion reference <code>ref="10"</code> and the boundary marker <code>mkbound="10"</code>. These identifiers match in this case, but they are independent and do not necessarily have the same value.</p>
@@ -4905,7 +4901,7 @@ $$C(s;\psi,\beta)=\frac{\tanh[(s+\psi)\beta]-\tanh[(s-\psi)\beta]-A}{2\tanh(\psi
 </span><span id="__span-13-18"><a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a><span class="nt">&lt;/rzwaves_regular&gt;</span>
 </span></code></pre></div>
 <p>The irregular relaxation-zone example uses 1024 spectral components. This configuration is independent of the paddle examples, which use 50 components. Neither value should be regarded as a universal recommendation.</p>
-<p><strong>Relaxation-zone restriction:</strong> Second-order irregular-wave generation is intentionally unsupported because the required particle-level calculations have not been implemented. Use first-order irregular-wave generation. Regular-wave relaxation zones support second order, and drift correction remains available for first-order generation. This is confirmed by the reference, source and developer; no new runtime test of the distributed binaries was performed.</p>
+<p><strong>Relaxation-zone restriction:</strong> Second-order irregular-wave generation is intentionally unsupported because the required particle-level calculations have not been implemented. Use first-order irregular-wave generation. Regular-wave relaxation zones support second order, and drift correction remains available for first-order generation. This is confirmed by the reference and source; no new runtime test of the distributed binaries was performed.</p>
 <!-- source: doc/xml_format/_FmtXML_RelaxationZones.xml; section: special/relaxationzones/rzwaves_spectrum; lines: 34-59; kind: adapted -->
 <div class="highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nt">&lt;rzwaves_spectrum&gt;</span>
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="nt">&lt;start</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Start time (def=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -5028,7 +5024,7 @@ $$C(s;\psi,\beta)=\frac{\tanh[(s+\psi)\beta]-\tanh[(s-\psi)\beta]-A}{2\tanh(\psi
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 14:45:42 UTC">December 11, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 14, 2026 10:48:05 UTC">December 14, 2026</span>
   </span>
 
     

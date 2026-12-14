@@ -4456,10 +4456,6 @@
 
 
 <h1 id="advanced-shifting">Advanced shifting<a class="headerlink" href="#advanced-shifting" title="Link to this heading">&para;</a></h1>
-<p style="margin-top: -2.5em; font-size: 0.95em; color: gray;">
-  Under review by Francesco Ricci and Renato Vacondio
-</p>
-
 <p><em>Particle regularization, free-surface treatment, ALE transport corrections and non-conservative pressure in DualSPHysics v6.</em></p>
 <h2 id="purpose-and-choice-of-method">Purpose and choice of method<a class="headerlink" href="#purpose-and-choice-of-method" title="Link to this heading">&para;</a></h2>
 <p>Particle shifting introduces a numerical displacement to regularize the SPH particle distribution. In a fully Lagrangian calculation, particles follow the fluid motion and can develop irregular spacing, which affects the approximation of spatial operators. Shifting changes their computational positions to address this distribution error. The shift is distinct from the physical fluid velocity and from a change to prescribed wall motion.</p>
@@ -4503,10 +4499,6 @@
 </table>
 <p>The final selector is NO, SK or ADV. Advanced parameters activate only with ADV; SK uses its own explicit ShiftSkMode. Selecting ADV does not remove the advanced method's free-surface, boundary and displacement restrictions.</p>
 <h2 id="concentration-gradient-displacement">Concentration-gradient displacement<a class="headerlink" href="#concentration-gradient-displacement" title="Link to this heading">&para;</a></h2>
-<div class="admonition danger">
-<p class="admonition-title">Editorial review: potential content for Theory</p>
-<p><em>This theoretical material will be moved to the Theory section once it is available.</em></p>
-<hr />
 <p>The formulation presented by Lind et al. (2012) expresses the basic shift as</p>
 <div class="arithmatex">\[
 \nabla C_a=\sum_b \nabla W_{ab}V_b,\qquad\delta\mathbf{x}_a=-D\nabla C_a,\qquad D=A h^2.
@@ -4517,7 +4509,6 @@
 D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
 \]</div>
 <p>The dependence on fluid speed and time step differs from <span class="arithmatex">\(A h^2\)</span>. Consequently, the standard value <code>ShiftSkCoef=-2</code> and the advanced value <code>ShiftAdvCoef=-0.01</code> are not interchangeable coefficients.</p>
-</div>
 <h3 id="strength-sign-and-implementation-limits">Strength, sign and implementation limits<a class="headerlink" href="#strength-sign-and-implementation-limits" title="Link to this heading">&para;</a></h3>
 <p>The documented advanced coefficient is negative: the default is <code>ShiftAdvCoef=-0.01</code>. The original XML Guide discusses values from −0.1 for flows with strong velocity gradients to −0.01. These are source recommendations, rather than a tested admissible range or an instruction to choose the larger magnitude for every flow. In the theoretical expression, the minus sign is written separately and <span class="arithmatex">\(A\)</span> is positive. Preserve the negative XML convention instead of copying positive <span class="arithmatex">\(A\)</span> directly into a case.</p>
 <p>The suggested range of −0.1 to −0.01 is a general recommendation rather than a strict limit. Larger coefficient magnitudes may be appropriate for specific flow conditions. For example, some Variable Resolution cases involving flow past cylinders use <code>ShiftAdvCoef=-0.8</code> to account for recirculation regions and high Reynolds numbers.</p>
@@ -4525,16 +4516,13 @@ D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
 <p>The calculation uses the time increment when forming its velocity correction. The absence of an explicit time step in <span class="arithmatex">\(A h^2\)</span> does not make the complete algorithm independent of time integration. A 2D calculation suppresses the out-of-plane y component. The current implementation rejects Advanced Shifting with Verlet; retain the complete source case's Symplectic selection.</p>
 <h2 id="free-surface-detection-and-normals">Free-surface detection and normals<a class="headerlink" href="#free-surface-detection-and-normals" title="Link to this heading">&para;</a></h2>
 <h3 id="candidate-screening-and-the-umbrella-region">Candidate screening and the umbrella region<a class="headerlink" href="#candidate-screening-and-the-umbrella-region" title="Link to this heading">&para;</a></h3>
-<div class="admonition danger">
-<p class="admonition-title">Editorial review: potential content for Theory</p>
-<p><em>This theoretical material will be moved to the Theory section once it is available.</em></p>
-<hr />
 <p>A truncated neighbourhood near a free surface can produce a concentration gradient even when the particle distribution is physically appropriate. Unrestricted shifting in the surface-normal direction would then move the interface artificially. Advanced Shifting first identifies surface candidates and scans an <em>umbrella region</em> oriented along an estimated outward normal. The presence of neighbors in that region distinguishes an interior particle from one adjacent to an empty region. The search includes the surrounding particle neighbourhood and its boundary context.</p>
 <p>The current advanced screening uses position-divergence thresholds of 1.7 in 2D and 2.75 in 3D, with further screening and the umbrella test. These are internal criteria, not a new XML parameter range. <code>ShiftSkTFS</code> belongs to the <strong>standard</strong> configuration and does not control these Advanced Shifting thresholds, even when retained in a complete case's parameter list.</p>
-<p><figure markdown>
-  <img alt="Umbrella region oriented along the estimated surface normal. Regions S₁ and S₂, point T and smoothing-length dimensions define the neighbourhood geometry for surface identification." src="../../assets/images/xml_guide/shiftingadv/umbrella-region.png" style="max-width:100%;height:auto;" width="600" />
-  <figcaption><strong>Figure 1:</strong> Umbrella region oriented along the estimated surface normal. Regions S₁ and S₂, point T and smoothing-length dimensions define the neighbourhood geometry for surface identification.</figcaption>
-</figure></p>
+<figure>
+<p><img alt="Umbrella region oriented along the estimated surface normal. Regions S₁ and S₂, point T and smoothing-length dimensions define the neighbourhood geometry for surface identification." src="../../assets/images/xml_guide/shiftingadv/umbrella-region.png" style="max-width:100%;height:auto;" width="600" />
+  </p>
+<figcaption><strong>Figure 1:</strong> Umbrella region oriented along the estimated surface normal. Regions S₁ and S₂, point T and smoothing-length dimensions define the neighbourhood geometry for surface identification.</figcaption>
+</figure>
 <h3 id="corrected-and-smoothed-normals">Corrected and smoothed normals<a class="headerlink" href="#corrected-and-smoothed-normals" title="Link to this heading">&para;</a></h3>
 <p>A corrected concentration gradient supplies the initial normal:</p>
 <div class="arithmatex">\[
@@ -4545,10 +4533,11 @@ D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
 \overline{\mathbf{n}}_a=\frac{\displaystyle\sum_{b\in\Omega_F}\mathbf{n}_b W_{ab}V_b}{\displaystyle\sum_{b\in\Omega_F}W_{ab}V_b}.
 \]</div>
 <p><span class="arithmatex">\(\Omega_F\)</span> denotes the free-surface particles. The current reconstruction normalizes the weighted direction for projection. This surface normal is a fluid-neighbourhood quantity. It is not the displacement vector from a solid boundary particle to the wall surface used by mDBC.</p>
-<p><figure markdown>
-  <img alt="Surface-normal directions within the kernel neighbourhood of particle a. Radius 2h identifies the support shown in the formulation diagram." src="../../assets/images/xml_guide/shiftingadv/surface-neighbourhood.png" style="max-width:100%;height:auto;" width="600" />
-  <figcaption><strong>Figure 2:</strong> Surface-normal directions within the kernel neighbourhood of particle a. Radius 2h identifies the support shown in the formulation diagram.</figcaption>
-</figure></p>
+<figure>
+<p><img alt="Surface-normal directions within the kernel neighbourhood of particle a. Radius 2h identifies the support shown in the formulation diagram." src="../../assets/images/xml_guide/shiftingadv/surface-neighbourhood.png" style="max-width:100%;height:auto;" width="600" />
+  </p>
+<figcaption><strong>Figure 2:</strong> Surface-normal directions within the kernel neighbourhood of particle a. Radius 2h identifies the support shown in the formulation diagram.</figcaption>
+</figure>
 <h3 id="tangential-shifting-and-exclusions">Tangential shifting and exclusions<a class="headerlink" href="#tangential-shifting-and-exclusions" title="Link to this heading">&para;</a></h3>
 <p>For the surface treatment described by the formulation, the tangential projection is</p>
 <div class="arithmatex">\[
@@ -4556,14 +4545,9 @@ D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
 \]</div>
 <p>The near-surface treatment reduces the normal component according to distance from the free surface. The current implementation makes an important distinction: <strong>surface and near-surface particles receive this projected shift when ALE is active; without ALE their shift is set to zero</strong>. Interior particles retain the applicable limited shift. Enabling Advanced Shifting alone must therefore not be described as applying the same tangential treatment in both configurations.</p>
 <p>Particles classified for exclusion receive no shift. Boundary proximity can exclude near-surface particles, and surface particles interacting with a boundary or showing a large change in normal direction can have their shift suppressed. Geometry, resolution and available neighbors therefore affect the applied displacement. The projection is not an unconditional instruction to move every particle next to a wall.</p>
-</div>
 <h2 id="ale-transport-and-conservation">ALE transport and conservation<a class="headerlink" href="#ale-transport-and-conservation" title="Link to this heading">&para;</a></h2>
 <h3 id="material-and-transport-velocities">Material and transport velocities<a class="headerlink" href="#material-and-transport-velocities" title="Link to this heading">&para;</a></h3>
-<div class="admonition danger">
-<p class="admonition-title">Editorial review: potential content for Theory</p>
-<p><em>This theoretical material will be moved to the Theory section once it is available.</em></p>
-<hr />
-<p>The theoretical equations in this box present the workshop formulation. Let <span class="arithmatex">\(\mathbf{u}\)</span> denote physical fluid velocity and <span class="arithmatex">\(\widehat{\mathbf{u}}\)</span> the numerical shifting velocity. The workshop defines</p>
+<p>The theoretical equations present the workshop formulation. Let <span class="arithmatex">\(\mathbf{u}\)</span> denote physical fluid velocity and <span class="arithmatex">\(\widehat{\mathbf{u}}\)</span> the numerical shifting velocity. The workshop defines</p>
 <div class="arithmatex">\[
 \begin{gathered}\mathbf{u}_0=\mathbf{u}+\frac{\delta\mathbf{x}}{\Delta t},\\\widehat{\mathbf{u}}=\frac{\delta\mathbf{x}}{\Delta t}=\mathbf{u}_0-\mathbf{u},\qquad\frac{d\mathbf{x}}{dt}=\mathbf{u}_0.\end{gathered}
 \]</div>
@@ -4585,25 +4569,19 @@ D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
 <div class="arithmatex">\[
 \begin{aligned}\rho_a\nabla\cdot\left(\mathbf{u}+\widehat{\mathbf{u}}\right)_a&amp;=\rho_a\sum_b(\mathbf{u}_b-\mathbf{u}_a)\cdot\nabla W_{ab}V_b\\&amp;\quad+\rho_a\sum_b(\widehat{\mathbf{u}}_b-\widehat{\mathbf{u}}_a)\cdot\nabla W_{ab}V_b,\\\nabla\cdot\left(\rho\widehat{\mathbf{u}}\right)_a&amp;=\sum_b(\rho_b\widehat{\mathbf{u}}_b+\rho_a\widehat{\mathbf{u}}_a)\cdot\nabla W_{ab}V_b.\end{aligned}
 \]</div>
-<p>The corresponding momentum correction separates a tensor flux and the divergence of shifting velocity. The continuum identity is retained below; the discrete tensor-flux operator includes the implementation-specific conservative weighting confirmed by the developers:</p>
+<p>The corresponding momentum correction separates a tensor flux and the divergence of shifting velocity. The continuum identity is retained below; the discrete tensor-flux operator includes the implementation-specific conservative weighting:</p>
 <div class="arithmatex">\[
 \begin{aligned}\left.\frac{\partial\mathbf{u}}{\partial t}\right|_{\mathrm{ALE}}&amp;=\nabla\cdot(\mathbf{u}\otimes\widehat{\mathbf{u}})-\mathbf{u}\nabla\cdot\widehat{\mathbf{u}}+\cdots,\\\nabla\cdot(\mathbf{u}\otimes\widehat{\mathbf{u}})_a&amp;=\frac{\rho_0}{\rho_a}\sum_b(\mathbf{u}_a\otimes\widehat{\mathbf{u}}_a+\mathbf{u}_b\otimes\widehat{\mathbf{u}}_b)\cdot\nabla W_{ab}V_b,\\\nabla\cdot\widehat{\mathbf{u}}_a&amp;=\sum_b(\widehat{\mathbf{u}}_b-\widehat{\mathbf{u}}_a)\cdot\nabla W_{ab}V_b.\end{aligned}
 \]</div>
-<p>The factor <span class="arithmatex">\(\rho_0/\rho_a\)</span> is introduced in the corresponding ALE momentum-flux terms to ensure their strict conservation, according to the developers’ clarification. Its practical influence is expected to be small in the weakly compressible regime, where density variations are limited. This weighting is not applied to the separate shifting-velocity divergence or to the continuum identity.</p>
+<p>The factor <span class="arithmatex">\(\rho_0/\rho_a\)</span> is introduced in the corresponding ALE momentum-flux terms to ensure their strict conservation. Its practical influence is expected to be small in the weakly compressible regime, where density variations are limited. This weighting is not applied to the separate shifting-velocity divergence or to the continuum identity.</p>
 <p>The dots retain the pressure, viscous and body-force contributions outside the displayed ALE correction. The tensor product is denoted by <span class="arithmatex">\(\otimes\)</span>. The workshop associates the symmetric density-flux term with mass conservation and the symmetric momentum-flux term with linear-momentum conservation, while explicitly distinguishing angular momentum. These properties concern the stated operators; they do not establish exact volume conservation or conservation of every quantity for arbitrary boundaries, finite resolution or a separately selected non-conservative pressure operator.</p>
-</div>
 <h2 id="non-conservative-pressure-formulation">Non-conservative pressure formulation<a class="headerlink" href="#non-conservative-pressure-formulation" title="Link to this heading">&para;</a></h2>
-<div class="admonition danger">
-<p class="admonition-title">Editorial review: potential content for Theory</p>
-<p><em>This theoretical material will be moved to the Theory section once it is available.</em></p>
-<hr />
 <p>The optional pressure treatment uses a corrected pressure-difference gradient for interior fluid particles and retains a symmetric pressure sum near the free surface. In the XML Guide's notation,</p>
 <div class="arithmatex">\[
 \begin{aligned}\frac{D\mathbf{v}_a}{Dt}&amp;=-\frac{1}{\rho_a}\sum_b f(p_a,p_b)\nabla_a W_{ab}V_b+\mathbf{f}_a+\boldsymbol{\Pi}_a,\\f(p_a,p_b)&amp;=\begin{cases}p_a+p_b,&amp;a\in\Omega_F\cup\Omega_{NF},\\(p_b-p_a)\mathbf{L}_a,&amp;a\in\Omega_I.\end{cases}\end{aligned}
 \]</div>
 <p>Here <span class="arithmatex">\(\mathbf{v}\)</span> denotes the same material velocity as <span class="arithmatex">\(\mathbf{u}\)</span> above, and lower-case <span class="arithmatex">\(p\)</span> denotes pressure. <span class="arithmatex">\(\Omega_F\)</span>, <span class="arithmatex">\(\Omega_{NF}\)</span> and <span class="arithmatex">\(\Omega_I\)</span> identify free-surface, near-free-surface and interior particles. In the interior branch, the matrix acts on the kernel gradient; the near-surface branch is the scalar symmetric pressure sum. <span class="arithmatex">\(\boldsymbol{\Pi}_a\)</span> collects the viscous contribution in this source notation, and <span class="arithmatex">\(\mathbf{f}_a\)</span> denotes body-force acceleration. The pressure expression does not replace separate ALE transport corrections.</p>
 <p>The corrected interior operator improves first-order consistency in the documented formulation, but it is <strong>non-conservative</strong>. The corrected pressure formulation is applied to interior particles with a partition of unity greater than 0.95. This restrictive criterion is intended to select particles with sufficient kernel support, although it does not explicitly assess the conditioning of the correction matrix.</p>
-</div>
 <p>The workshop's documented configuration combines non-conservative pressure with Advanced Shifting and ALE. Use <code>Shifting=ADV</code>, <code>ShiftAdvALE=Y</code> and <code>ShiftAdvNCPress=Y</code> for that combined configuration. The current reader stores the ALE and pressure flags independently and does not reject every <code>ALE=N, NCPress=Y</code> combination. Reader acceptance alone therefore does not establish the documented combination or its numerical suitability.</p>
 <h2 id="xml-hierarchy-and-parameter-reference">XML hierarchy and parameter reference<a class="headerlink" href="#xml-hierarchy-and-parameter-reference" title="Link to this heading">&para;</a></h2>
 <p>The controls belong in <strong><code>case/execution/parameters</code></strong> as <code>parameter</code> elements. There is no dedicated <code>ShiftingAdv</code> XML wrapper. The standard/local configuration under <code>case/execution/special/shifting</code> belongs to another implementation: the current reader rejects its combination with Advanced Shifting, so its <code>shiftingzone</code>, <code>coefficient</code> and <code>fsthreshold</code> elements must not be copied into an advanced example.</p>
@@ -4886,7 +4864,7 @@ D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 20:00:00 UTC">December 9, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 14, 2026 10:48:05 UTC">December 14, 2026</span>
   </span>
 
     

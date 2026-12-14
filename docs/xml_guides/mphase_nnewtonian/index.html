@@ -4312,10 +4312,6 @@
 
 
 <h1 id="multiphase-non-newtonian">Multiphase non-Newtonian<a class="headerlink" href="#multiphase-non-newtonian" title="Link to this heading">&para;</a></h1>
-<p style="margin-top: -2.5em; font-size: 0.95em; color: gray;">
-  Under review by Georgios Fourtakas
-</p>
-
 <p><em>Phase-dependent fluid properties, Herschel–Buckley–Papanastasiou rheology and the bi-viscosity alternative.</em></p>
 <h2 id="scope-and-software-context">Scope and software context<a class="headerlink" href="#scope-and-software-context" title="Link to this heading">&para;</a></h2>
 <p>The multiphase non-Newtonian formulation described here is the specialized <strong>DualSPHysics v5.0 non-Newtonian module</strong>, documented in July 2020. It represents fluids with phase-dependent density and rheological properties. A phase identifies a material population; a non-Newtonian constitutive model describes how its response changes with deformation. Several phases can therefore have different properties without every phase necessarily exhibiting non-Newtonian behavior.</p>
@@ -4453,20 +4449,12 @@
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nt">&lt;phasetype</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span></code></pre></div>
 <h3 id="stress-growth-parameter">Stress-growth parameter<a class="headerlink" href="#stress-growth-parameter" title="Link to this heading">&para;</a></h3>
-<div class="admonition danger">
-<p class="admonition-title">Editorial review: potential content for Theory</p>
-<p>This material has been provisionally identified as theoretical content. The reviewer is asked to assess whether it should:</p>
-<ul>
-<li>Remain in this XML Guide.</li>
-<li>Be summarized here and developed further in Theory.</li>
-<li>Be moved entirely to Theory once that section is completed.</li>
-</ul>
-<hr />
 <p>The documented comparison varies <span class="arithmatex">\(m\)</span> between 0, 10 and 100. Increasing this parameter changes the regularized response near yielding. The chart labels describe the illustrated curves; they do not make <code>HBP_m</code> a universal switch between complete constitutive models independently of the other parameters.</p>
-<p><figure markdown>
-  <img alt="Illustrated HBP shear-stress response for the stress-growth comparison. The documented curves correspond to m = 0, 10 and 100." src="../../assets/images/xml_guide/mphase_nnewtonian/hbp-stress-growth.png" style="max-width:100%;height:auto;" width="600" />
-  <figcaption><strong>Figure 1:</strong> Illustrated HBP shear-stress response for the stress-growth comparison. The documented curves correspond to m = 0, 10 and 100.</figcaption>
-</figure></p>
+<figure>
+<p><img alt="Illustrated HBP shear-stress response for the stress-growth comparison. The documented curves correspond to m = 0, 10 and 100." src="../../assets/images/xml_guide/mphase_nnewtonian/hbp-stress-growth.png" style="max-width:100%;height:auto;" width="600" />
+  </p>
+<figcaption><strong>Figure 1:</strong> Illustrated HBP shear-stress response for the stress-growth comparison. The documented curves correspond to m = 0, 10 and 100.</figcaption>
+</figure>
 <table>
 <thead>
 <tr>
@@ -4500,10 +4488,11 @@
 <p>A statement that setting <span class="arithmatex">\(m=0\)</span> alone makes every possible HBP parameter combination Newtonian would be too broad. Yield stress, flow index and consistency remain part of the material definition.</p>
 <h3 id="flow-index">Flow index<a class="headerlink" href="#flow-index" title="Link to this heading">&para;</a></h3>
 <p><code>HBP_n</code> controls the flow-index dependence. The documented comparison uses <span class="arithmatex">\(n=0.8\)</span>, <span class="arithmatex">\(n=1\)</span> and <span class="arithmatex">\(n=2\)</span>.</p>
-<p><figure markdown>
-  <img alt="Illustrated HBP shear-stress response for flow indices n = 0.8, 1 and 2." src="../../assets/images/xml_guide/mphase_nnewtonian/hbp-flow-index.png" style="max-width:100%;height:auto;" width="600" />
-  <figcaption><strong>Figure 2:</strong> Illustrated HBP shear-stress response for flow indices n = 0.8, 1 and 2.</figcaption>
-</figure></p>
+<figure>
+<p><img alt="Illustrated HBP shear-stress response for flow indices n = 0.8, 1 and 2." src="../../assets/images/xml_guide/mphase_nnewtonian/hbp-flow-index.png" style="max-width:100%;height:auto;" width="600" />
+  </p>
+<figcaption><strong>Figure 2:</strong> Illustrated HBP shear-stress response for flow indices n = 0.8, 1 and 2.</figcaption>
+</figure>
 <table>
 <thead>
 <tr>
@@ -4531,7 +4520,6 @@
 </tbody>
 </table>
 <p>These plots are schematic comparisons, not tabulated calibration data or validation results for a particular material. Their interpretation depends on the remaining HBP settings. The distinction between <code>HBP_m</code> and <code>HBP_n</code> follows the actual XML elements: the former controls exponential stress growth and the latter is the flow index.</p>
-</div>
 <h2 id="bingham-bi-viscosity-alternative">Bingham bi-viscosity alternative<a class="headerlink" href="#bingham-bi-viscosity-alternative" title="Link to this heading">&para;</a></h2>
 <p>The module documents a bi-viscosity alternative intended to avoid the singularity and large viscosity values of the ideal Bingham model. It uses the following pair of phase properties.</p>
 <table>
@@ -4568,27 +4556,19 @@
 \]</div>
 <p>The symbols correspond to the reference names <code>tau_bi</code>, <code>tau_max</code> and <code>Bi_multi</code>. This reproduces the relationship named in the reference; it does not define an additional XML element or a complete piecewise viscosity law. The source description refers to multiplication in the yielded region, but does not provide enough mathematical detail to reconstruct all regions or threshold conventions from that statement alone.</p>
 <h3 id="stress-and-viscosity-near-the-origin">Stress and viscosity near the origin<a class="headerlink" href="#stress-and-viscosity-near-the-origin" title="Link to this heading">&para;</a></h3>
-<div class="admonition danger">
-<p class="admonition-title">Editorial review: potential content for Theory</p>
-<p>This material has been provisionally identified as theoretical content. The reviewer is asked to assess whether it should:</p>
-<ul>
-<li>Remain in this XML Guide.</li>
-<li>Be summarized here and developed further in Theory.</li>
-<li>Be moved entirely to Theory once that section is completed.</li>
-</ul>
-<hr />
 <p>The documented comparison contrasts the ideal Bingham response with the regularized HBP response. The ideal Bingham apparent viscosity becomes singular as shear rate approaches zero, whereas the illustrated HBP curve remains finite at the origin.</p>
-<p><figure markdown>
-  <img alt="Comparison of ideal Bingham and regularized HBP shear-stress responses near yielding." src="../../assets/images/xml_guide/mphase_nnewtonian/yield-stress-comparison.png" style="max-width:100%;height:auto;" width="600" />
-  <figcaption><strong>Figure 3:</strong> Comparison of ideal Bingham and regularized HBP shear-stress responses near yielding.</figcaption>
-</figure></p>
-<p><figure markdown>
-  <img alt="Comparison of the apparent-viscosity responses as shear rate approaches zero; the regularized HBP curve remains finite in this illustration." src="../../assets/images/xml_guide/mphase_nnewtonian/viscosity-comparison.png" style="max-width:100%;height:auto;" width="600" />
-  <figcaption><strong>Figure 4:</strong> Comparison of the apparent-viscosity responses as shear rate approaches zero; the regularized HBP curve remains finite in this illustration.</figcaption>
-</figure></p>
+<figure>
+<p><img alt="Comparison of ideal Bingham and regularized HBP shear-stress responses near yielding." src="../../assets/images/xml_guide/mphase_nnewtonian/yield-stress-comparison.png" style="max-width:100%;height:auto;" width="600" />
+  </p>
+<figcaption><strong>Figure 3:</strong> Comparison of ideal Bingham and regularized HBP shear-stress responses near yielding.</figcaption>
+</figure>
+<figure>
+<p><img alt="Comparison of the apparent-viscosity responses as shear rate approaches zero; the regularized HBP curve remains finite in this illustration." src="../../assets/images/xml_guide/mphase_nnewtonian/viscosity-comparison.png" style="max-width:100%;height:auto;" width="600" />
+  </p>
+<figcaption><strong>Figure 4:</strong> Comparison of the apparent-viscosity responses as shear rate approaches zero; the regularized HBP curve remains finite in this illustration.</figcaption>
+</figure>
 <p>In both comparisons, the gold curve represents the ideal Bingham response and the blue curve represents the regularized HBP response.</p>
 <p>The finite value shown is a property of the illustrated regularized comparison. It is not evidence of a finite zero-shear viscosity for every possible flow index or every parameter combination. The available description supplies these response curves and parameter meanings, rather than a complete analytical HBP equation or a detailed SPH constitutive-stress discretization.</p>
-</div>
 <h2 id="numerical-operators-and-time-step-control">Numerical operators and time-step control<a class="headerlink" href="#numerical-operators-and-time-step-control" title="Link to this heading">&para;</a></h2>
 <h3 id="velocity-gradients-and-viscous-forces">Velocity gradients and viscous forces<a class="headerlink" href="#velocity-gradients-and-viscous-forces" title="Link to this heading">&para;</a></h3>
 <p>The v5.0 module separates the rheology treatment, velocity-gradient calculation and viscous-force evaluation.</p>
@@ -4914,7 +4894,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 20:00:00 UTC">December 9, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 14, 2026 10:48:05 UTC">December 14, 2026</span>
   </span>
 
     

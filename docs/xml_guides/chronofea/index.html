@@ -4390,10 +4390,6 @@
 
 
 <h1 id="chronofea">ChronoFEA<a class="headerlink" href="#chronofea" title="Link to this heading">&para;</a></h1>
-<p style="margin-top: -2.5em; font-size: 0.95em; color: gray;">
-  Under review by Iván Martínez Estévez
-</p>
-
 <p><em>Euler–Bernoulli beams, structural nodes and partitioned fluid–structure interaction in DualSPHysics v6.</em></p>
 <h2 id="scope-and-structural-formulation">Scope and structural formulation<a class="headerlink" href="#scope-and-structural-formulation" title="Link to this heading">&para;</a></h2>
 <p>ChronoFEA couples the SPH fluid solver in DualSPHysics to the finite-element structural solver in Project Chrono through DSPHChronoLib. The structure has two representations: boundary particles provide its interface with the fluid, while a beam mesh supplies its elastic response. Fluid loading deforms the beam; its updated kinematics move the boundary particles for the subsequent fluid interaction. This is a two-way, partitioned SPH–FEA model.</p>
@@ -4473,20 +4469,12 @@
 \mathbf C=\beta\mathbf K_m\quad\text{on the implemented material-stiffness path}.\]</div>
 <p>Here <span class="arithmatex">\(\beta\)</span> has units s; a mass-proportional <span class="arithmatex">\(\alpha\)</span>, if used, would have units s⁻¹. For a compatible linear modal model with the same modal stiffness, <span class="arithmatex">\(\zeta_j=\beta\omega_j/2\)</span>. For example, <code>rgdamping=0.02</code> s gives <span class="arithmatex">\(\zeta=0.1\)</span> (10%) at <span class="arithmatex">\(\omega=10\)</span> rad/s and <span class="arithmatex">\(\zeta=1\)</span> at <span class="arithmatex">\(\omega=100\)</span> rad/s, rather than a universal 2% of critical damping. This modal relation is not generally applicable unchanged to nonlinear, prestressed or geometrically nonlinear configurations, where material stiffness <span class="arithmatex">\(\mathbf K_m\)</span> may differ from the full tangent stiffness. <code>rgdamping</code> must not be interpreted as the SPH viscosity or assumed to provide a universal percentage of critical damping. <code>axrigmul</code> requests a multiplier for axial rigidity. Retain the selected case's value and verify its effect in the selected build before relying on axial-rigidity scaling. Supply material properties explicitly rather than borrowing reference-example values.</p>
 <h2 id="sphfea-coupling">SPH–FEA coupling<a class="headerlink" href="#sphfea-coupling" title="Link to this heading">&para;</a></h2>
-<div class="admonition danger">
-<p class="admonition-title">Editorial review: potential content for Theory</p>
-<p>This material has been provisionally identified as theoretical content. The reviewer is asked to assess whether it should:</p>
-<ul>
-<li>Remain in this XML Guide.</li>
-<li>Be summarized here and developed further in Theory.</li>
-<li>Be moved entirely to Theory once that section is completed.</li>
-</ul>
-<hr />
 <p>The workshop illustrates structural particles grouped into blocks associated with beam nodes. The current implementation also stores each particle's position along a segment and its coordinates in a beam frame. This lets the coupling transfer fluid interaction to the structural discretization and reconstruct the deformed boundary from the updated beam.</p>
-<p><figure markdown>
-  <img alt="Structural boundary particles grouped into blocks and associated with nodes of the beam representation." src="../../assets/images/xml_guide/chronofea/particle-blocks.png" style="max-width:100%;height:auto;" width="520" />
-  <figcaption><strong>Figure 2:</strong> Structural boundary particles grouped into blocks and associated with nodes of the beam representation.</figcaption>
-</figure></p>
+<figure>
+<p><img alt="Structural boundary particles grouped into blocks and associated with nodes of the beam representation." src="../../assets/images/xml_guide/chronofea/particle-blocks.png" style="max-width:100%;height:auto;" width="520" />
+  </p>
+<figcaption><strong>Figure 2:</strong> Structural boundary particles grouped into blocks and associated with nodes of the beam representation.</figcaption>
+</figure>
 <p>The exchange follows four stages:</p>
 <ol>
 <li>DualSPHysics evaluates particle interactions at the fluid–structure interface.</li>
@@ -4500,11 +4488,11 @@
 \Delta\mathbf F_{j+1}=\xi_p\mathbf f_p.\]</div>
 <p>The weights are clipped to the interval <span class="arithmatex">\([0,1]\)</span>. With <code>linearloads</code> enabled, interaction forces are accumulated per segment and divided by the current segment length to obtain distributed loads in N/m. This is a different transfer mode from the nodal-force option; it is not an instruction to divide an external force file by particle spacing.</p>
 <p>The endpoint weights sum to one, conserving the transferred force. Their longitudinal application position must be distinguished from an eccentric moment <span class="arithmatex">\((\mathbf r_p-\mathbf r_{\mathrm{axis}})\times\mathbf f_p\)</span> caused by a boundary particle's offset from the beam axis. Structural rotational degrees of freedom alone do not establish conservation of that additional moment.</p>
-<p><figure markdown>
-  <img alt="Particle interaction, structural-force transfer, beam response and reconstruction of the deformed particle boundary, shown from left to right." src="../../assets/images/xml_guide/chronofea/coupling-exchange.png" style="max-width:100%;height:auto;" width="720" />
-  <figcaption><strong>Figure 3:</strong> Particle interaction, structural-force transfer, beam response and reconstruction of the deformed particle boundary, shown from left to right.</figcaption>
-</figure></p>
-</div>
+<figure>
+<p><img alt="Particle interaction, structural-force transfer, beam response and reconstruction of the deformed particle boundary, shown from left to right." src="../../assets/images/xml_guide/chronofea/coupling-exchange.png" style="max-width:100%;height:auto;" width="720" />
+  </p>
+<figcaption><strong>Figure 3:</strong> Particle interaction, structural-force transfer, beam response and reconstruction of the deformed particle boundary, shown from left to right.</figcaption>
+</figure>
 <p><code>userot="true"</code> uses nodal rotations in the reconstruction of the beam frame and bending information. With <code>userot="false"</code>, reconstruction uses nodal positions instead. This switch does not redefine the finite-element type or remove all rotational degrees of freedom from the Chrono structural system.</p>
 <p>Particle positions are reconstructed from their stored axial/frame coordinates and the updated beam geometry, with nodal rotations used where enabled. On the inspected CPU path, the reconstructed particle velocity is the finite position change divided by <code>dt</code>, rather than merely an interpolation of nodal velocities.</p>
 <p>The XML excerpts below are independent selections from their named source. They do not form a newly assembled executable case. Keep the chosen case's geometry, variables, material files, normal vectors and execution settings together.</p>
@@ -5146,7 +5134,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 14:45:42 UTC">December 11, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 14, 2026 10:48:05 UTC">December 14, 2026</span>
   </span>
 
     

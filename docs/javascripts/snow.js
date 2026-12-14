@@ -2,7 +2,7 @@
 // Far flakes are small, slow and faint; near flakes are big, fast and bright.
 (function () {
   // Change these values to adjust the snow
-  var FLAKES = 80;        // number of flakes
+  var FLAKES = 90;        // number of flakes
   var FAR_SIZE = 2;       // size of the farthest flakes [px]
   var NEAR_SIZE = 8;      // size of the nearest flakes [px]
   var FAR_TIME = 22;      // seconds for a far flake to cross the bar (slow)
