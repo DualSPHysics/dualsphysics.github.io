@@ -4516,12 +4516,12 @@ D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
 <p>The calculation uses the time increment when forming its velocity correction. The absence of an explicit time step in <span class="arithmatex">\(A h^2\)</span> does not make the complete algorithm independent of time integration. A 2D calculation suppresses the out-of-plane y component. The current implementation rejects Advanced Shifting with Verlet; retain the complete source case's Symplectic selection.</p>
 <h2 id="free-surface-detection-and-normals">Free-surface detection and normals<a class="headerlink" href="#free-surface-detection-and-normals" title="Link to this heading">&para;</a></h2>
 <h3 id="candidate-screening-and-the-umbrella-region">Candidate screening and the umbrella region<a class="headerlink" href="#candidate-screening-and-the-umbrella-region" title="Link to this heading">&para;</a></h3>
-<p>A truncated neighbourhood near a free surface can produce a concentration gradient even when the particle distribution is physically appropriate. Unrestricted shifting in the surface-normal direction would then move the interface artificially. Advanced Shifting first identifies surface candidates and scans an <em>umbrella region</em> oriented along an estimated outward normal. The presence of neighbors in that region distinguishes an interior particle from one adjacent to an empty region. The search includes the surrounding particle neighbourhood and its boundary context.</p>
+<p>A truncated neighborhood near a free surface can produce a concentration gradient even when the particle distribution is physically appropriate. Unrestricted shifting in the surface-normal direction would then move the interface artificially. Advanced Shifting first identifies surface candidates and scans an <em>umbrella region</em> oriented along an estimated outward normal. The presence of neighbors in that region distinguishes an interior particle from one adjacent to an empty region. The search includes the surrounding particle neighborhood and its boundary context.</p>
 <p>The current advanced screening uses position-divergence thresholds of 1.7 in 2D and 2.75 in 3D, with further screening and the umbrella test. These are internal criteria, not a new XML parameter range. <code>ShiftSkTFS</code> belongs to the <strong>standard</strong> configuration and does not control these Advanced Shifting thresholds, even when retained in a complete case's parameter list.</p>
 <figure>
-<p><img alt="Umbrella region oriented along the estimated surface normal. Regions S₁ and S₂, point T and smoothing-length dimensions define the neighbourhood geometry for surface identification." src="../../assets/images/xml_guide/shiftingadv/umbrella-region.png" style="max-width:100%;height:auto;" width="600" />
+<p><img alt="Umbrella region oriented along the estimated surface normal. Regions S₁ and S₂, point T and smoothing-length dimensions define the neighborhood geometry for surface identification." src="../../assets/images/xml_guide/shiftingadv/umbrella-region.png" style="max-width:100%;height:auto;" width="600" />
   </p>
-<figcaption><strong>Figure 1:</strong> Umbrella region oriented along the estimated surface normal. Regions S₁ and S₂, point T and smoothing-length dimensions define the neighbourhood geometry for surface identification.</figcaption>
+<figcaption><strong>Figure 1:</strong> Umbrella region oriented along the estimated surface normal. Regions S₁ and S₂, point T and smoothing-length dimensions define the neighborhood geometry for surface identification.</figcaption>
 </figure>
 <h3 id="corrected-and-smoothed-normals">Corrected and smoothed normals<a class="headerlink" href="#corrected-and-smoothed-normals" title="Link to this heading">&para;</a></h3>
 <p>A corrected concentration gradient supplies the initial normal:</p>
@@ -4532,11 +4532,11 @@ D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
 <div class="arithmatex">\[
 \overline{\mathbf{n}}_a=\frac{\displaystyle\sum_{b\in\Omega_F}\mathbf{n}_b W_{ab}V_b}{\displaystyle\sum_{b\in\Omega_F}W_{ab}V_b}.
 \]</div>
-<p><span class="arithmatex">\(\Omega_F\)</span> denotes the free-surface particles. The current reconstruction normalizes the weighted direction for projection. This surface normal is a fluid-neighbourhood quantity. It is not the displacement vector from a solid boundary particle to the wall surface used by mDBC.</p>
+<p><span class="arithmatex">\(\Omega_F\)</span> denotes the free-surface particles. The current reconstruction normalizes the weighted direction for projection. This surface normal is a fluid-neighborhood quantity. It is not the displacement vector from a solid boundary particle to the wall surface used by mDBC.</p>
 <figure>
-<p><img alt="Surface-normal directions within the kernel neighbourhood of particle a. Radius 2h identifies the support shown in the formulation diagram." src="../../assets/images/xml_guide/shiftingadv/surface-neighbourhood.png" style="max-width:100%;height:auto;" width="600" />
+<p><img alt="Surface-normal directions within the kernel neighborhood of particle a. Radius 2h identifies the support shown in the formulation diagram." src="../../assets/images/xml_guide/shiftingadv/surface-neighbourhood.png" style="max-width:100%;height:auto;" width="600" />
   </p>
-<figcaption><strong>Figure 2:</strong> Surface-normal directions within the kernel neighbourhood of particle a. Radius 2h identifies the support shown in the formulation diagram.</figcaption>
+<figcaption><strong>Figure 2:</strong> Surface-normal directions within the kernel neighborhood of particle a. Radius 2h identifies the support shown in the formulation diagram.</figcaption>
 </figure>
 <h3 id="tangential-shifting-and-exclusions">Tangential shifting and exclusions<a class="headerlink" href="#tangential-shifting-and-exclusions" title="Link to this heading">&para;</a></h3>
 <p>For the surface treatment described by the formulation, the tangential projection is</p>
@@ -4817,7 +4817,7 @@ D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
 <p>A smaller h/dp changes neighbor support and must be assessed with the selected kernel, resolution and pressure treatment.</p>
 <h2 id="interactions-and-scope-limits">Interactions and scope limits<a class="headerlink" href="#interactions-and-scope-limits" title="Link to this heading">&para;</a></h2>
 <h3 id="solid-boundaries-and-mdbc">Solid boundaries and mDBC<a class="headerlink" href="#solid-boundaries-and-mdbc" title="Link to this heading">&para;</a></h3>
-<p>Free-surface normals are reconstructed from the fluid neighbourhood. mDBC normals instead encode the geometry between solid boundary particles and the physical wall. Advanced Shifting neither generates those wall normals nor changes a selected slip condition. The regular-wave and non-conservative-pressure wave pairs declare <code>Boundary=mDBC</code>, <code>SlipMode=M22</code> and <code>NoPenetration=N</code> in their XML. The sloshing and dam-break pairs declare <code>Boundary=mDBC</code>, <code>SlipMode=NS</code> and <code>NoPenetration=Y</code>. Their corresponding redundant BAT boundary overrides have been removed; the effective settings are retained. Preserve each configuration. See the <a href="../mdbc/">mDBC XML Guide</a> for its geometry and boundary settings.</p>
+<p>Free-surface normals are reconstructed from the fluid neighborhood. mDBC normals instead encode the geometry between solid boundary particles and the physical wall. Advanced Shifting neither generates those wall normals nor changes a selected slip condition. The regular-wave and non-conservative-pressure wave pairs declare <code>Boundary=mDBC</code>, <code>SlipMode=M22</code> and <code>NoPenetration=N</code> in their XML. The sloshing and dam-break pairs declare <code>Boundary=mDBC</code>, <code>SlipMode=NS</code> and <code>NoPenetration=Y</code>. Their corresponding redundant BAT boundary overrides have been removed; the effective settings are retained. Preserve each configuration. See the <a href="../mdbc/">mDBC XML Guide</a> for its geometry and boundary settings.</p>
 <h3 id="inletoutlet">Inlet/Outlet<a class="headerlink" href="#inletoutlet" title="Link to this heading">&para;</a></h3>
 <p>Open-boundary buffer particles have their own imposed or reconstructed kinematics. The current corrector restores their zone-prescribed motion after the ordinary shift contribution is formed. The interior-fluid displacement rule must not be read as an instruction to shift buffer particles independently of their inlet/outlet treatment. See <a href="../inletoutlet/">Inlet/Outlet</a>. These implementation relationships do not certify every possible combination of shifting and open-boundary options.</p>
 <h3 id="variable-resolution">Variable resolution<a class="headerlink" href="#variable-resolution" title="Link to this heading">&para;</a></h3>
@@ -4864,7 +4864,7 @@ D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 14, 2026 10:48:05 UTC">December 14, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 14, 2026 22:37:49 UTC">December 14, 2026</span>
   </span>
 
     

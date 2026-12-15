@@ -2796,7 +2796,7 @@
   <a href="#channel-flow-and-wall-behaviour" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Channel flow and wall behaviour
+        Channel flow and wall behavior
       
     </span>
   </a>
@@ -4296,7 +4296,7 @@
   <a href="#channel-flow-and-wall-behaviour" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Channel flow and wall behaviour
+        Channel flow and wall behavior
       
     </span>
   </a>
@@ -4444,7 +4444,10 @@
 
 
 <h1 id="modified-dynamic-boundary-conditions">Modified Dynamic Boundary Conditions<a class="headerlink" href="#modified-dynamic-boundary-conditions" title="Link to this heading">&para;</a></h1>
-<p><em>Boundary geometry, normal vectors, slip modes and no-penetration configuration in DualSPHysics v6.</em></p>
+<p style="margin-top: -2.0em; font-size: 0.95em;">
+  Boundary geometry, normal vectors, slip modes, and no-penetration configuration in DualSPHysics v6.
+</p>
+
 <h2 id="boundary-treatment-and-xml-organisation">Boundary treatment and XML organization<a class="headerlink" href="#boundary-treatment-and-xml-organisation" title="Link to this heading">&para;</a></h2>
 <p>The modified Dynamic Boundary Condition (mDBC) uses information reconstructed from inside the fluid to prescribe the state of boundary particles. A normal vector connects each boundary particle to the physical boundary surface, and reflection across that surface defines a ghost node inside the fluid. Fluid neighbors around the ghost node provide the data used in the reconstruction. This differs from DBC, in which the boundary-particle density evolves through the continuity equation and the associated pressure supplies the repulsive interaction. The mDBC formulation addresses the non-physical boundary density and pressure, and the fluid–wall separation associated with DBC. These are motivations for the method, rather than an accuracy guarantee for an arbitrary case.</p>
 <p>DualSPHysics v6 supports uniformly applied DBC, uniformly applied mDBC and a mixture of boundary conditions selected separately by boundary identifiers. The geometric description, normal generation and solver selection occupy different XML sections:</p>
@@ -4797,7 +4800,7 @@ p_b=p_g+\rho_0\big[(\mathbf g-\mathbf a_b)\cdot\widehat{\mathbf n}_b\big]
 \frac{d\rho_i}{dt}=\rho_i\sum_j\frac{m_j}{\rho_j}\mathbf u_{ij}\cdot\nabla W_{ij}+\mathrm{DDT}.
 \]</div>
 <p>Here <span class="arithmatex">\(\nu\)</span> is kinematic viscosity, <span class="arithmatex">\(\mathbf r_{ij}\)</span> is particle separation and <span class="arithmatex">\(\mathbf u_{ij}\)</span> denotes the relative velocity appropriate to the term. For a boundary neighbor, the viscous contribution uses the tangential boundary velocity, while continuity uses wall velocity. These equations explain the laminar treatment; artificial-viscosity cases retain their own selected formulation.</p>
-<p>For free slip, the teaching relation is <span class="arithmatex">\(\mathbf u_b=\mathbf u_g\)</span>, with the tangential component obtained by the same projection. This relation describes the reconstructed boundary state and should not be read as cancelling the separate normal-wall treatment of a moving boundary. The <code>V0</code> option instead imposes the wall velocity, giving zero boundary velocity for a stationary wall, while retaining the newer density reconstruction. <code>M22</code> also imposes wall velocity but retains the original density extrapolation.</p>
+<p>For free slip, the teaching relation is <span class="arithmatex">\(\mathbf u_b=\mathbf u_g\)</span>, with the tangential component obtained by the same projection. This relation describes the reconstructed boundary state and should not be read as canceling the separate normal-wall treatment of a moving boundary. The <code>V0</code> option instead imposes the wall velocity, giving zero boundary velocity for a stationary wall, while retaining the newer density reconstruction. <code>M22</code> also imposes wall velocity but retains the original density extrapolation.</p>
 <p>For <code>NS</code> and <code>FS</code>, the ghost-node velocity is interpolated from neighboring fluid particles. The selected slip mode determines how this velocity is used to reconstruct the boundary state. For no slip (<code>NS</code>), the boundary velocity is reconstructed as <span class="arithmatex">\(\mathbf u_b=2\mathbf u_w-\mathbf u_g\)</span>, where <span class="arithmatex">\(\mathbf u_w\)</span> is the wall velocity and <span class="arithmatex">\(\mathbf u_g\)</span> is the interpolated ghost-node velocity. For a stationary wall, <span class="arithmatex">\(\mathbf u_b=-\mathbf u_g\)</span>.</p>
 <p>For free slip (<code>FS</code>), the interpolated ghost-node velocity is used for the tangential boundary treatment. This does not replace the separate treatment of normal wall motion. For boundary neighbors, the viscous contribution uses the tangential reconstructed velocity, whereas the boundary contribution to the density-gradient continuity calculation uses the wall velocity. Further details will be provided in Theory. This viscous distinction concerns the laminar formulation; artificial-viscosity cases retain their own selected formulation.</p>
 <p>The <code>V0</code> option prescribes the wall velocity at boundary particles while retaining the newer density reconstruction. <code>M22</code> also uses the wall velocity but retains the original density extrapolation.</p>
@@ -4882,7 +4885,7 @@ f(q_k)=32q_k^3-48q_k^2+18q_k.
 <h2 id="comparing-configurations-in-package-cases">Comparing configurations in package cases<a class="headerlink" href="#comparing-configurations-in-package-cases" title="Link to this heading">&para;</a></h2>
 <h3 id="sloshing-with-moving-walls">Sloshing with moving walls<a class="headerlink" href="#sloshing-with-moving-walls" title="Link to this heading">&para;</a></h3>
 <p><code>examples/mdbc/03_Sloshing/CaseSloshingLR_NSNP_Def.xml</code> demonstrates a moving container with geometry-generated normals, <code>SlipMode=NS</code> and <code>NoPenetration=Y</code>. The particle spacing is 0.004 m and <span class="arithmatex">\(h/d_p=2\)</span>. The named drawing list exports the half-spacing surface, while four boundary layers support the selected smoothing length. The wall motion remains defined by the complete case and its <code>SloshingMotionData.dat</code> input. The normal-generation excerpt does not replace that motion definition.</p>
-<h3 id="channel-flow-and-wall-behaviour">Channel flow and wall behaviour<a class="headerlink" href="#channel-flow-and-wall-behaviour" title="Link to this heading">&para;</a></h3>
+<h3 id="channel-flow-and-wall-behaviour">Channel flow and wall behavior<a class="headerlink" href="#channel-flow-and-wall-behaviour" title="Link to this heading">&para;</a></h3>
 <p>The final examples in <code>examples/mdbc/02_Poiseuille/</code> comprise nine forced Poiseuille configurations and two unforced RunDown configurations. HR denotes high resolution (<code>Dp=0.01 m</code>) and LR denotes low resolution (<code>Dp=0.04 m</code>). The boundary formulation for the shared DBC and M22 XML files is selected through the BAT execution options; read the XML together with those options.</p>
 <table>
 <thead>
@@ -5233,7 +5236,7 @@ F_i=\frac{\sum_j F_j(m_j/\rho_j)W_{ij}}{\sum_j(m_j/\rho_j)W_{ij}}.
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 14, 2026 10:48:05 UTC">December 14, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 14, 2026 21:13:20 UTC">December 14, 2026</span>
   </span>
 
     

@@ -4233,7 +4233,7 @@
   
 
 
-<h1 id="cpu-gpu-and-multi-gpu-execution">CPU, GPU and Multi-GPU Execution<a class="headerlink" href="#cpu-gpu-and-multi-gpu-execution" title="Link to this heading">&para;</a></h1>
+<h1 id="cpu-gpu-and-multi-gpu-execution">CPU, GPU, and Multi-GPU Execution<a class="headerlink" href="#cpu-gpu-and-multi-gpu-execution" title="Link to this heading">&para;</a></h1>
 <p>DualSPHysics v6 supports CPU execution with OpenMP, single-GPU execution with CUDA, and a separate Multi-GPU solver. This guide explains executable selection, command-line options, execution requirements and feature compatibility. The numerical features available depend on the selected executable and execution mode.</p>
 <p>For the basic preparation, solver and post-processing sequence, see <a href="../workflow/#running-the-case">The DualSPHysics Workflow</a>.</p>
 <h2 id="execution-modes-at-a-glance">Execution modes at a glance<a class="headerlink" href="#execution-modes-at-a-glance" title="Link to this heading">&para;</a></h2>
@@ -4674,7 +4674,7 @@
 </tr>
 </tbody>
 </table>
-<p>Values above 100% are reproduced as reported; they are measurements relative to the workshop baseline, not a general speed guarantee. For the 16M-particle single-GPU runs, the presentation gives normalized step costs of <strong>2.19</strong>, <strong>6.47</strong>, <strong>7.83</strong> and <strong>7.65 ms/(steps×M)</strong> for these four tests respectively, where M denotes a million particles. These values are normalized costs, not the unnormalised wall time of a complete 16M-particle step.</p>
+<p>Values above 100% are reproduced as reported; they are measurements relative to the workshop baseline, not a general speed guarantee. For the 16M-particle single-GPU runs, the presentation gives normalized step costs of <strong>2.19</strong>, <strong>6.47</strong>, <strong>7.83</strong> and <strong>7.65 ms/(steps×M)</strong> for these four tests respectively, where M denotes a million particles. These values are normalized costs, not the unnormalized wall time of a complete 16M-particle step.</p>
 <p><strong>Strong scaling</strong> keeps the total problem size fixed. For the <strong>32M-particle SPHERIC Benchmark Test Case #2</strong>, using Symplectic integration, Laminar + SPS viscosity, Fourtakas Full DDT and mDBC no-slip with no penetration, the presentation reports:</p>
 <table>
 <thead>
@@ -4732,7 +4732,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 14, 2026 10:48:05 UTC">December 14, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 03:10:18 UTC">December 15, 2026</span>
   </span>
 
     
