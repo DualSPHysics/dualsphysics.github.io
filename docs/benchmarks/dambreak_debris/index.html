@@ -4589,6 +4589,8 @@
 </tr>
 </tbody>
 </table>
+<!-- new paragraph (effective coefficients) -->
+<p><strong>Effective coefficients</strong>: by default, Chrono uses the smaller of the two material coefficients, for both friction and restitution (see <a href="../../xml_guides/chrono/#materials-and-boundary-associations">Materials and boundary associations</a>). For the contacts between the pvc boxes and the bakelite floor, the effective kinetic friction coefficient is therefore min(0.55, 0.36) = 0.36, and the effective coefficient of restitution is min(0.55, 0.55) = 0.55.</p>
 <p><strong>Mass</strong>: each box weighs 0.025 kg (<code>massbody</code>); its center of gravity and inertia are computed from its particle distribution. This is our assumption, as the reference material does not provide any information.</p>
 <h2 id="boundary-conditions">Boundary conditions<a class="headerlink" href="#boundary-conditions" title="Link to this heading">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">&lt;mixboundary&gt;</span>
