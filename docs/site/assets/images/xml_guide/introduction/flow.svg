@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="100%" height="100%" role="img" aria-label="DualSPHysics workflow diagram">
+  <defs>
+    <style>
+      .module-title {
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 700;
+        font-size: 24px;
+        fill: #ffffff;
+        text-anchor: middle;
+        dominant-baseline: central;
+        letter-spacing: 0.4px;
+      }
+      .box-text {
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 600;
+        font-size: 23px;
+        fill: #1e293b;
+        stroke: #f8fafc;
+        stroke-width: 4px;
+        paint-order: stroke fill;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+      .list-text {
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 600;
+        font-size: 22px;
+        fill: #1e293b;
+        stroke: #f8fafc;
+        stroke-width: 4px;
+        paint-order: stroke fill;
+        text-anchor: start;
+        dominant-baseline: central;
+      }
+      .box-bg {
+        fill: none;
+      }
+      .subtle-border {
+        stroke: #64748b;
+      }
+      .arrow-fill {
+        fill: #64748b;
+      }
+      .bracket-fill {
+        fill: #64748b;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .box-text, .list-text {
+          fill: #f8fafc;
+          stroke: #0f172a;
+          stroke-width: 4px;
+          paint-order: stroke fill;
+        }
+        .subtle-border {
+          stroke: #94a3b8;
+        }
+        .arrow-fill {
+          fill: #cbd5e1;
+        }
+        .bracket-fill {
+          fill: #cbd5e1;
+        }
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="330" y="32" width="180" height="72" rx="14" class="box-bg" stroke="#ea580c" stroke-width="4" />
+  <text x="420" y="68" class="box-text">Case_Def.xml</text>
+
+  <rect x="526" y="6" width="166" height="124" rx="14" class="box-bg" stroke="#ea580c" stroke-width="4" />
+  <text x="544" y="34" class="list-text">object.vtk</text>
+  <text x="544" y="68" class="list-text">object.stl</text>
+  <text x="544" y="102" class="list-text">object.ply</text>
+
+  
+  <polygon points="406,114 434,114 434,132 446,132 420,152 394,132 406,132" class="arrow-fill" />
+
+  
+  <rect x="242" y="156" width="356" height="62" fill="#5a821a" />
+  <text x="420" y="187" class="module-title">GENCASE</text>
+
+  
+  <polygon points="406,222 434,222 434,240 446,240 420,260 394,240 406,240" class="arrow-fill" />
+
+  
+  <rect x="200" y="294" width="122" height="54" rx="12" class="box-bg" stroke="#658c20" stroke-width="3.5" />
+  <text x="261" y="321" class="box-text">mov.dat</text>
+
+  <rect x="200" y="358" width="122" height="54" rx="12" class="box-bg" stroke="#658c20" stroke-width="3.5" />
+  <text x="261" y="385" class="box-text">forces.csv</text>
+
+  <rect x="342" y="268" width="156" height="62" rx="12" class="box-bg" stroke="#658c20" stroke-width="3.5" />
+  <text x="420" y="299" class="box-text">Case.xml</text>
+
+  <rect x="342" y="340" width="156" height="62" rx="12" class="box-bg" stroke="#658c20" stroke-width="3.5" />
+  <text x="420" y="371" class="box-text">Case.bi4</text>
+
+  <rect x="518" y="242" width="248" height="224" rx="16" class="box-bg" stroke="#658c20" stroke-width="4" />
+  <text x="536" y="274" class="list-text">Case_All.vtk</text>
+  <text x="536" y="314" class="list-text">Case_Bound.vtk</text>
+  <text x="536" y="344" class="list-text">Case_Fluid.vtk</text>
+  <text x="536" y="386" class="list-text">Case__Actual.vtk</text>
+  <text x="536" y="422" class="list-text">Case__Dp.vtk</text>
+
+  
+  <polygon points="406,408 434,408 434,462 446,462 420,482 394,462 406,462" class="arrow-fill" />
+
+  
+  <rect x="242" y="486" width="356" height="62" fill="#136f8e" />
+  <text x="420" y="517" class="module-title">DUALSPHYSICS</text>
+
+  
+  <polygon points="406,552 434,552 434,570 446,570 420,590 394,570 406,570" class="arrow-fill" />
+
+  
+  <rect x="216" y="596" width="186" height="54" rx="12" class="box-bg" stroke="#136f8e" stroke-width="3.5" />
+  <text x="309" y="623" class="box-text">Part_Head.ibi4</text>
+
+  <rect x="412" y="596" width="186" height="54" rx="12" class="box-bg" stroke="#136f8e" stroke-width="3.5" />
+  <text x="505" y="623" class="box-text">Part_xxxx.bi4</text>
+
+  <rect x="608" y="596" width="118" height="54" rx="12" class="box-bg" stroke="#136f8e" stroke-width="3.5" />
+  <text x="667" y="623" class="box-text">Run.out</text>
+
+  <rect x="234" y="656" width="186" height="54" rx="12" class="box-bg" stroke="#136f8e" stroke-width="3.5" />
+  <text x="327" y="683" class="box-text">PartFloat.fbi4</text>
+
+  <rect x="430" y="656" width="174" height="54" rx="12" class="box-bg" stroke="#136f8e" stroke-width="3.5" />
+  <text x="517" y="683" class="box-text">PartOut.obi4</text>
+
+  
+  <rect x="862" y="544" width="166" height="52" rx="12" class="box-bg subtle-border" stroke-width="2" />
+  <text x="945" y="570" class="box-text">PointsPos.csv</text>
+
+  <rect x="888" y="608" width="140" height="52" rx="12" class="box-bg subtle-border" stroke-width="2" />
+  <text x="958" y="634" class="box-text">Points.txt</text>
+
+  
+  <path d="M 150,704
+           L 150,716
+           C 150,722 155,726 162,726
+           L 474,726
+           C 480,726 483,729 485,734
+           L 488,741
+           L 491,734
+           C 493,729 496,726 502,726
+           L 814,726
+           C 821,726 826,722 826,716
+           L 826,704
+           L 814,704
+           L 814,712
+           L 502,712
+           C 495,712 491,715 488,721
+           C 485,715 481,712 474,712
+           L 162,712
+           L 162,704 Z" class="bracket-fill" />
+
+  
+  <rect x="8" y="750" width="224" height="62" fill="#6b3fa0" />
+  <text x="120" y="781" class="module-title">PARTVTK</text>
+  <polygon points="106,816 134,816 134,832 146,832 120,850 94,832 106,832" class="arrow-fill" transform="translate(0, -10) scale(1, 0.75)" />
+
+  
+  <rect x="242" y="750" width="234" height="62" fill="#6b3fa0" />
+  <text x="359" y="781" class="module-title">BOUNDARYVTK</text>
+
+  
+  <rect x="486" y="750" width="232" height="62" fill="#6b3fa0" />
+  <text x="602" y="781" class="module-title">ISOSURFACE</text>
+
+  
+  <rect x="728" y="750" width="244" height="62" fill="#6b3fa0" />
+  <text x="850" y="781" class="module-title">MEASURETOOL</text>
+</svg>

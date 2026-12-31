@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="100%" height="100%" role="img" aria-label="mkorientfluid 3D orientation comparison figure">
+  <defs>
+    <style>
+      .orient-text {
+        font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: 38px;
+        font-weight: 400;
+        fill: #111827;
+      }
+      .wire-main {
+        fill: none;
+        stroke: #b8bcc8;
+        stroke-width: 2.2;
+        stroke-linejoin: round;
+      }
+      .wire-diag {
+        fill: none;
+        stroke: #9aa0ae;
+        stroke-width: 1.5;
+        stroke-opacity: 0.85;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .orient-text {
+          fill: #ffffff !important;
+        }
+        .wire-main {
+          stroke: #cbd5e1 !important;
+        }
+        .wire-diag {
+          stroke: #94a3b8 !important;
+        }
+      }
+
+      .dark .orient-text,
+      .dark-mode .orient-text,
+      .night .orient-text,
+      .night-mode .orient-text,
+      [data-theme="dark"] .orient-text,
+      [data-color-mode="dark"] .orient-text {
+        fill: #ffffff !important;
+      }
+      .dark .wire-main,
+      .dark-mode .wire-main,
+      .night .wire-main,
+      .night-mode .wire-main,
+      [data-theme="dark"] .wire-main,
+      [data-color-mode="dark"] .wire-main {
+        stroke: #cbd5e1 !important;
+      }
+      .dark .wire-diag,
+      .dark-mode .wire-diag,
+      .night .wire-diag,
+      .night-mode .wire-diag,
+      [data-theme="dark"] .wire-diag,
+      [data-color-mode="dark"] .wire-diag {
+        stroke: #94a3b8 !important;
+      }
+    </style>
+
+    
+    <linearGradient id="t1-left" x1="0%" y1="0%" x2="100%" y2="60%">
+      <stop offset="0%" stop-color="#0018ff" />
+      <stop offset="65%" stop-color="#009dff" />
+      <stop offset="100%" stop-color="#00f0d8" />
+    </linearGradient>
+    <linearGradient id="t1-right" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5c8" />
+      <stop offset="100%" stop-color="#29ff7a" />
+    </linearGradient>
+    <linearGradient id="t1-top" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0055ff" />
+      <stop offset="100%" stop-color="#00f2c3" />
+    </linearGradient>
+
+    <linearGradient id="t2-left" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00d868" />
+      <stop offset="100%" stop-color="#00ff22" />
+    </linearGradient>
+    <linearGradient id="t2-right" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#38ff20" />
+      <stop offset="100%" stop-color="#b8ff00" />
+    </linearGradient>
+    <linearGradient id="t2-top" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#00e845" />
+      <stop offset="100%" stop-color="#9eff00" />
+    </linearGradient>
+
+    <linearGradient id="t3-left" x1="0%" y1="80%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#9dff00" />
+      <stop offset="100%" stop-color="#ffe600" />
+    </linearGradient>
+    <linearGradient id="t3-right" x1="0%" y1="40%" x2="100%" y2="60%">
+      <stop offset="0%" stop-color="#ffaa00" />
+      <stop offset="100%" stop-color="#ff0800" />
+    </linearGradient>
+    <linearGradient id="t3-top" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c8ff00" />
+      <stop offset="100%" stop-color="#ff6600" />
+    </linearGradient>
+
+    
+    <linearGradient id="b2-left" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00c888" />
+      <stop offset="100%" stop-color="#00ff6a" />
+    </linearGradient>
+    <linearGradient id="b2-right" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#00f578" />
+      <stop offset="100%" stop-color="#8cff1a" />
+    </linearGradient>
+    <linearGradient id="b2-top" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#00d860" />
+      <stop offset="100%" stop-color="#78ff00" />
+    </linearGradient>
+
+    <linearGradient id="b3-left" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff4800" />
+      <stop offset="65%" stop-color="#ffbb00" />
+      <stop offset="100%" stop-color="#e8ff00" />
+    </linearGradient>
+    <linearGradient id="b3-right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffea00" />
+      <stop offset="60%" stop-color="#ff5500" />
+      <stop offset="100%" stop-color="#e60000" />
+    </linearGradient>
+    <linearGradient id="b3-top" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b8ff00" />
+      <stop offset="100%" stop-color="#ffae00" />
+    </linearGradient>
+  </defs>
+
+  
+  <text x="60" y="160" class="orient-text" fill="#111827">mkorientfluid = “xyz”</text>
+
+  <g id="top-domain">
+    
+    <polyline points="560,72 720,25 1165,54 1132,395 595,332 560,72" class="wire-main" />
+    <line x1="720" y1="25" x2="735" y2="275" class="wire-diag" />
+    <line x1="595" y1="332" x2="735" y2="275" class="wire-diag" />
+    <line x1="735" y1="275" x2="1132" y2="395" class="wire-diag" />
+    <line x1="560" y1="72" x2="1132" y2="395" class="wire-diag" />
+    <line x1="720" y1="25" x2="1132" y2="395" class="wire-diag" />
+    <line x1="1165" y1="54" x2="595" y2="332" class="wire-diag" />
+
+    
+    <polygon points="582,226 675,254 678,342 590,315" fill="url(#t1-left)" />
+    <polygon points="675,254 752,196 752,282 678,342" fill="url(#t1-right)" />
+    <polygon points="582,226 662,175 752,196 675,254" fill="url(#t1-top)" />
+
+    
+    <polygon points="818,180 902,198 904,282 820,264" fill="url(#t2-left)" />
+    <polygon points="902,198 966,155 964,238 904,282" fill="url(#t2-right)" />
+    <polygon points="818,180 886,140 966,155 902,198" fill="url(#t2-top)" />
+
+    
+    <polygon points="962,218 1068,244 1062,368 958,340" fill="url(#t3-left)" />
+    <polygon points="1068,244 1142,195 1130,315 1062,368" fill="url(#t3-right)" />
+    <polygon points="962,218 1042,174 1142,195 1068,244" fill="url(#t3-top)" />
+
+    
+    <polygon points="560,72 992,115 1165,54 1132,395 980,378 595,332" class="wire-main" />
+    <line x1="595" y1="332" x2="1132" y2="395" class="wire-main" />
+    <line x1="992" y1="115" x2="980" y2="378" class="wire-main" />
+  </g>
+
+  
+  <text x="60" y="515" class="orient-text" fill="#111827">
+    <tspan x="60" dy="0">mkorientfluid = “xyz”</tspan>
+    <tspan x="60" dy="50">mkorientfluid = “yzX”</tspan>
+    <tspan x="60" dy="50">mkorientfluid = “ZYx”</tspan>
+  </text>
+
+  <g id="bottom-domain" transform="translate(0, 420)">
+    
+    <polyline points="560,72 720,25 1165,54 1132,395 595,332 560,72" class="wire-main" />
+    <line x1="720" y1="25" x2="735" y2="275" class="wire-diag" />
+    <line x1="595" y1="332" x2="735" y2="275" class="wire-diag" />
+    <line x1="735" y1="275" x2="1132" y2="395" class="wire-diag" />
+    <line x1="560" y1="72" x2="1132" y2="395" class="wire-diag" />
+    <line x1="720" y1="25" x2="1132" y2="395" class="wire-diag" />
+    <line x1="1165" y1="54" x2="595" y2="332" class="wire-diag" />
+
+    
+    <polygon points="582,226 675,254 678,342 590,315" fill="url(#t1-left)" />
+    <polygon points="675,254 752,196 752,282 678,342" fill="url(#t1-right)" />
+    <polygon points="582,226 662,175 752,196 675,254" fill="url(#t1-top)" />
+
+    
+    <polygon points="818,180 902,198 904,282 820,264" fill="url(#b2-left)" />
+    <polygon points="902,198 966,155 964,238 904,282" fill="url(#b2-right)" />
+    <polygon points="818,180 886,140 966,155 902,198" fill="url(#b2-top)" />
+
+    
+    <polygon points="962,218 1068,244 1062,368 958,340" fill="url(#b3-left)" />
+    <polygon points="1068,244 1142,195 1130,315 1062,368" fill="url(#b3-right)" />
+    <polygon points="962,218 1042,174 1142,195 1068,244" fill="url(#b3-top)" />
+
+    
+    <polygon points="560,72 992,115 1165,54 1132,395 980,378 595,332" class="wire-main" />
+    <line x1="595" y1="332" x2="1132" y2="395" class="wire-main" />
+    <line x1="992" y1="115" x2="980" y2="378" class="wire-main" />
+  </g>
+</svg>
